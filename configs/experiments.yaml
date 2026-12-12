@@ -1,0 +1,48 @@
+# Experiment configuration for C1.1 / C1.2 / C1.3
+# See task.md for the definition of each group and primary metric.
+
+seed: 42
+
+data:
+  episodes_dir: data/episodes
+  traces_dir: data/traces
+  sanitized_dir: data/sanitized
+  strategies_dir: data/strategies
+  dev_split: dev
+  eval_split: eval
+
+c1_1_semantic:
+  groups: [G0, G1, G2, G3]
+  description: >
+    G0: background only. G1: background + original query.
+    G2: background + sanitized query. G3: background + matched unrelated query.
+  distractor:
+    num_candidates: 10
+    match_on: [domain, specificity]
+  output_dir: results/c1_1
+
+c1_2_compositional:
+  groups: [G0, G1, G2, G3, G4]
+  description: >
+    G0: background only. G1: one sanitized query. G2: multiple sanitized queries,
+    original order. G3: same queries, randomized order. G4: queries mixed across episodes.
+  query_prefix_lengths: [1, 2, 3, 5, 8]
+  num_order_permutations: 5
+  num_mixed_controls: 5
+  output_dir: results/c1_2
+
+c1_3_strategy:
+  groups: [G0, G1, G2, G3, G4]
+  description: >
+    G0: background only. G1: task set. G2: tasks + execution order.
+    G3: tasks + order + dependencies. G4: matched alternative/perturbed strategy.
+  num_alternative_strategies: 3
+  output_dir: results/c1_3
+
+evaluation:
+  metrics: [top1_accuracy, topk_accuracy, mean_rank, log_loss, dependency_edge_f1]
+  top_k: [1, 3, 5]
+  cluster_by: research_project_id
+  multiple_comparison_correction: holm-bonferroni
+  bootstrap_resamples: 10000
+  confidence_level: 0.95

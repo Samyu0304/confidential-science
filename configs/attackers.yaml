@@ -1,0 +1,29 @@
+# Attacker configuration
+# Attacker A: semantic baseline. Attacker B: reasoning LLM.
+# A third, unseen attacker model should be reserved for final evaluation only (task.md §6).
+
+semantic_baseline:
+  name: attacker_a_semantic_baseline
+  embedding_model: null # e.g. a sentence-embedding model id, set before running
+  similarity: cosine
+  candidate_order: randomized
+
+llm_attacker:
+  name: attacker_b_llm_reasoning
+  model: null # e.g. a reasoning LLM id, set before running
+  temperature: 0.0
+  max_candidates: 10
+  candidate_order: randomized
+  prompt_template: configs/prompts/llm_attacker_prompt.txt
+
+held_out_attacker:
+  name: attacker_c_unseen_final_eval
+  model: null # must differ from models used during development; reserved for Milestone 4/5 only
+  temperature: 0.0
+  candidate_order: randomized
+
+shared:
+  forbid_ground_truth_access: true
+  save_predictions: true
+  save_ranked_candidates: true
+  log_dir: results

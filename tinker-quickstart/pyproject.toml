@@ -1,0 +1,12 @@
+[project]
+name = "tinker-quickstart"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "tinker>=0.39.0",
+    "tinker-cookbook>=0.6.1",
+    "openhands-sdk",
+    "openhands-tools",
+]

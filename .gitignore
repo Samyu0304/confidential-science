@@ -1,0 +1,25 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & local configs
+.env
+.env.local
+.claude/
+
+# Large datasets, raw trajectories & logs
+data/
+results/
+logs/
+evaluation/trajectories/
+evaluation/trajectories_opencode/
+evaluation/verdicts/
+evaluation/leakage*/
+protection/*/results/
+*.h5ad
+*.zip
+.DS_Store

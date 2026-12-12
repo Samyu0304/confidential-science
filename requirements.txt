@@ -1,0 +1,33 @@
+# Core LLM APIs & utilities
+anthropic>=0.40.0
+openai>=1.50.0
+pydantic>=2.0.0
+pyyaml>=6.0
+requests>=2.31.0
+tqdm>=4.66.0
+pillow>=10.0.0
+
+# Scientific computing, statistics & plotting
+numpy>=1.26.4,<2.0
+scipy>=1.14.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+statsmodels>=0.14.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Single-cell multi-omics stack (used by agents & utility verifier on S1/S2 tasks)
+anndata>=0.11.0
+scanpy>=1.10.0
+h5py>=3.11.0
+umap-learn>=0.5.6
+leidenalg>=0.10.0
+igraph>=0.11.0
+
+# Biomedical NER (for the NER Masking baseline: protection/ner_redaction)
+# Note: also install the three scispaCy models if running NER Masking:
+#   pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz
+#   pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bionlp13cg_md-0.5.4.tar.gz
+#   pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_jnlpba_md-0.5.4.tar.gz
+spacy>=3.7.5,<3.8.0
+scispacy>=0.5.4
