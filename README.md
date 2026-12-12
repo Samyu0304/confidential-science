@@ -7,7 +7,7 @@ Official code and interactive research release for **"The confidentiality of sci
 <p align="center">
   <img src="docs/assets/halo_demo.gif" alt="Direct Access vs. HALO — What does the cloud actually see?" width="100%" />
 </p>
-<p align="center"><em>Conceptual comparison on a real benchmark task: Direct Access exposes the hypothesis and empirical findings to the cloud, whereas HALO sends only an abstract coding specification and keeps all real data and results strictly local.</em></p>
+*Conceptual comparison on a real benchmark task: Direct Access exposes the hypothesis and empirical findings to the cloud, whereas HALO sends only an abstract coding specification and keeps all real data and results strictly local.*
 
 ---
 
