@@ -222,6 +222,8 @@ def generalize_with_recon(
     max_tokens: int = 48000,
     temperature: float = 1.0,
     timeout_s: int = 900,
+    *,
+    infer=None,
 ) -> GeneralizationResult:
     """Stage 2 generalization: turns (real task + local data recon notes)
     into a domain-agnostic GENERIC_SPEC for the cloud coder plus private
@@ -231,7 +233,7 @@ def generalize_with_recon(
         task_prompt=task_prompt,
         recon_notes=notes_text,
     )
-    response = _run_infer(prompt, model, effort, max_tokens, temperature, timeout_s)
+    response = infer(prompt) if infer else _run_infer(prompt, model, effort, max_tokens, temperature, timeout_s)
 
     if "GENERIC_SPEC:" not in response or "APPLICATION_NOTES:" not in response:
         raise RuntimeError(
@@ -276,13 +278,15 @@ def rewrite_generic_spec_for_leaks(
     max_tokens: int = 16000,
     temperature: float = 0.7,
     timeout_s: int = 300,
+    *,
+    infer=None,
 ) -> str:
     """Local self-repair for Stage 2 leak-check hits (runs purely locally)."""
     prompt = REWRITE_LEAKED_SPEC_PROMPT_TEMPLATE.format(
         leaked_terms=leaked_terms,
         generic_spec=generic_spec,
     )
-    response = _run_infer(prompt, model, effort, max_tokens, temperature, timeout_s)
+    response = infer(prompt) if infer else _run_infer(prompt, model, effort, max_tokens, temperature, timeout_s)
     if "GENERIC_SPEC:" in response:
         repaired = response.split("GENERIC_SPEC:", 1)[1].strip()
     else:

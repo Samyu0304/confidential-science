@@ -1,4 +1,4 @@
-"""Build outbound requests only from reviewed, fixed templates."""
+"""Provider transport for approved requests. Quick calculations use fixed templates."""
 
 import http.client
 import json
@@ -52,7 +52,7 @@ def payload(provider, model, method):
     return body
 
 
-def generate(provider, model, method):
+def complete(provider, body, timeout=45):
     host, path, key = PROVIDERS[provider]
     headers = {"Content-Type": "application/json"}
     if provider == "anthropic":
@@ -62,23 +62,27 @@ def generate(provider, model, method):
     else:
         headers["Authorization"] = "Bearer " + os.environ[key]
     # Fixed HTTPS destination. Never follow redirects or forward provider errors.
-    conn = http.client.HTTPSConnection(host, timeout=45)
+    conn = http.client.HTTPSConnection(host, timeout=timeout)
     try:
-        conn.request(
-            "POST", path, json.dumps(payload(provider, model, method)), headers
-        )
+        conn.request("POST", path, json.dumps(body), headers)
         response = conn.getresponse()
         if response.status != 200:
             raise ValueError("Provider rejected request")
-        data = json.loads(response.read(65536))
+        data = json.loads(response.read(512000))
         if provider == "anthropic":
             result = next(b["text"] for b in data["content"] if b["type"] == "text")
         else:
             result = data["choices"][0]["message"]["content"]
-        code = json.loads(result)
-        if not isinstance(code, dict):
-            raise ValueError("Expected a program")
-        json.dumps(code, allow_nan=False)
-        return code
+        if not isinstance(result, str) or not result.strip():
+            raise ValueError("Empty response")
+        return result
     finally:
         conn.close()
+
+
+def generate(provider, model, method):
+    code = json.loads(complete(provider, payload(provider, model, method)))
+    if not isinstance(code, dict):
+        raise ValueError("Expected a program")
+    json.dumps(code, allow_nan=False)
+    return code

@@ -1,6 +1,8 @@
-# HALO Workspace
+# Quick calculations
 
 [← Overview](../README.md) · [Research benchmark](research.md)
+
+This guide covers the built-in calculations. For open-ended tasks and generated Python, see the [research agent guide](agent.md).
 
 ## Start locally
 

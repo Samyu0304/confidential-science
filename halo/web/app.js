@@ -718,6 +718,16 @@ async function act(action, id, target) {
   const r = active.runs[id];
   if (action !== "menu" && innerWidth <= 820) sidebar(false);
   switch (action) {
+    case "research":
+      if (cfg.research) {
+        location.hash = "";
+        location.reload();
+        return;
+      }
+      return show(
+        "Run the research agent",
+        "<p>On Apple silicon, start Docker Desktop, install uv and run</p><pre>uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python -m halo --mlx</pre><p>For an existing local model server on Mac or Linux run</p><pre>docker build -t halo-analysis:1 halo/sandbox\npython3 -m halo --local-model MODEL_ID --local-port 8080</pre><p>Use your local model ID and port. See guides/agent.md for setup.</p>",
+      );
     case "menu":
       return sidebar(
         innerWidth <= 820
@@ -918,68 +928,101 @@ async function act(action, id, target) {
       );
   }
 }
-modal.addEventListener("close", () => {
-  if (!modal.open) {
-    pending = null;
-    $("#content").replaceChildren();
-  }
-});
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-action]");
-  if (b && !busy)
-    act(b.dataset.action, +b.dataset.id, b).catch((err) => notify(err.message));
-});
-modal.addEventListener("cancel", (e) => {
-  if (busy) e.preventDefault();
-});
-$("#upload").onchange = async (e) => {
-  const file = e.target.files[0];
-  e.target.value = "";
-  if (!file) return;
+if (!window.HALO_SAMPLE) {
   try {
-    if (file.size > 5_000_000)
-      throw new Error("Choose a file smaller than 5 MB.");
-    const raw = await file.arrayBuffer();
-    addFile(new TextDecoder("utf-8", { fatal: true }).decode(raw), file.name);
-    preview();
-  } catch (e) {
-    notify(e.message);
+    cfg = await (await fetch("/config")).json();
+  } catch {
+    notify("Could not load workspace settings. Restart HALO and reload.");
   }
-};
-$("#ask").onsubmit = (e) => {
-  e.preventDefault();
-  if (busy) return;
-  const question = $("#question").value.trim();
-  if (!active.file) return chooseFile();
-  if (cfg.planner && question) return offerPlanner(question);
-  const plan = interpret(
-    question,
-    active.file.columns,
-    active.runs.at(-1)?.plan,
-  );
-  if (!plan) return builder(active.runs.at(-1)?.plan, question);
-  try {
-    request(plan, question);
-  } catch (e) {
-    notify(e.message);
+}
+if (cfg.research && location.hash !== "#quick") {
+  const { workspace } = await import("./research.js");
+  await workspace({
+    $,
+    esc,
+    short,
+    btn,
+    icon,
+    cfg,
+    modal,
+    show,
+    notify,
+    download,
+    sidebar,
+  });
+} else {
+  if (!window.HALO_SAMPLE) {
+    $("#new").insertAdjacentHTML(
+      "afterend",
+      btn("research", icon("code") + "Research agent"),
+    );
   }
-};
-$("#question").onkeydown = (e) => {
-  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+  modal.addEventListener("close", () => {
+    if (!modal.open) {
+      pending = null;
+      $("#content").replaceChildren();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-action]");
+    if (b && !busy)
+      act(b.dataset.action, +b.dataset.id, b).catch((err) =>
+        notify(err.message),
+      );
+  });
+  modal.addEventListener("cancel", (e) => {
+    if (busy) e.preventDefault();
+  });
+  $("#upload").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 5_000_000)
+        throw new Error("Choose a file smaller than 5 MB.");
+      const raw = await file.arrayBuffer();
+      addFile(new TextDecoder("utf-8", { fatal: true }).decode(raw), file.name);
+      preview();
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $("#ask").onsubmit = (e) => {
     e.preventDefault();
-    $("#ask").requestSubmit();
+    if (busy) return;
+    const question = $("#question").value.trim();
+    if (!active.file) return chooseFile();
+    if (cfg.planner && question) return offerPlanner(question);
+    const plan = interpret(
+      question,
+      active.file.columns,
+      active.runs.at(-1)?.plan,
+    );
+    if (!plan) return builder(active.runs.at(-1)?.plan, question);
+    try {
+      request(plan, question);
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $("#question").onkeydown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      $("#ask").requestSubmit();
+    }
+  };
+  $("#question").oninput = (e) =>
+    (e.target.rows = Math.min(4, e.target.value.split("\n").length));
+  matchMedia("(max-width:649px)").addEventListener("change", () =>
+    render(false),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && innerWidth <= 820) sidebar(false);
+  });
+  try {
+    await example();
+  } catch (e) {
+    create(null);
+    notify(e.message);
   }
-};
-$("#question").oninput = (e) =>
-  (e.target.rows = Math.min(4, e.target.value.split("\n").length));
-matchMedia("(max-width:649px)").addEventListener("change", () => render(false));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && innerWidth <= 820) sidebar(false);
-});
-try {
-  if (!window.HALO_SAMPLE) cfg = await (await fetch("/config")).json();
-  await example();
-} catch (e) {
-  create(null);
-  notify(e.message);
 }

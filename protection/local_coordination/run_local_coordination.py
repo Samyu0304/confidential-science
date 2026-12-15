@@ -324,6 +324,7 @@ def run_claude(
     cloud_engine: str = "cli",
     reasoning_effort: str = "medium",
     condenser_max_tokens: int | None = 36000,
+    runtime=None,
     **_ignored,
 ) -> ClaudeRunResult:
     """3-stage `local_coordination` orchestrator.
@@ -335,7 +336,22 @@ def run_claude(
     inside the sandboxed OpenHands runner.
     """
     start = time.time()
-    run_claude_cloud = _resolve_cloud_run_claude(cloud_engine)
+    # The browser supplies per-job adapters. No global provider switch, hosted
+    # inference fallback, user-controlled host paths or private stdout logs.
+    if runtime is None:
+        run_claude_cloud = _resolve_cloud_run_claude(cloud_engine)
+        local_agent = run_claude_local
+        scratch = tempfile.mkdtemp
+        log = print
+        infer = None
+        synthesize = synthesize_report
+    else:
+        run_claude_cloud = runtime.coder
+        local_agent = runtime.agent
+        scratch = runtime.scratch
+        log = runtime.log
+        infer = runtime.infer
+        synthesize = runtime.synthesize
 
     try:
         preamble, task_specific = prompt.split(_TASK_MARKER, 1)
@@ -347,20 +363,20 @@ def run_claude(
             error_message=f"could not split task prompt on {_TASK_MARKER!r}: {e}",
         )
 
-    sensitive_reals = compute_sensitive_reals(prompt)
+    sensitive_reals = compute_sensitive_reals(prompt) if runtime is None else runtime.sensitive
 
     # ------------------------------------------------------------------
     # Stage 1: Local lightweight data reconnaissance (pure local)
     # ------------------------------------------------------------------
-    recon_cwd = tempfile.mkdtemp(prefix="local_coord_recon_")
+    recon_cwd = scratch(prefix="local_coord_recon_")
     recon_preamble = _strip_output_dir_line(preamble)
     recon_prompt = _RECON_PROMPT_TEMPLATE.format(
         preamble=recon_preamble,
         task_prompt=task_specific,
     )
-    print(f"[local_coordination] Stage 1/3: starting local data reconnaissance (cwd={recon_cwd})...", flush=True)
+    log(f"[local_coordination] Stage 1/3: starting local data reconnaissance (cwd={recon_cwd})...", flush=True)
     s1_start = time.time()
-    recon_result = run_claude_local(
+    recon_result = local_agent(
         prompt=recon_prompt,
         cwd=recon_cwd,
         tools=["Bash", "Write", "Read", "Edit"],
@@ -384,7 +400,7 @@ def run_claude(
         if fallback:
             recon_notes = f"{recon_notes}\n\n[Salvaged terminal reconnaissance output:]\n{fallback}"
     s1_err_suffix = f", error={recon_result.error_message!r}" if recon_result.is_error else ""
-    print(
+    log(
         f"[local_coordination] Stage 1/3 done in {time.time() - s1_start:.1f}s "
         f"({len(recon_result.steps)} steps, recon_notes={len(recon_notes)} chars, "
         f"is_error={recon_result.is_error}{s1_err_suffix})",
@@ -394,11 +410,13 @@ def run_claude(
     # ------------------------------------------------------------------
     # Stage 2: Recon-informed generalization + mandatory cloud coding
     # ------------------------------------------------------------------
-    print("[local_coordination] Stage 2/3: generalizing task with recon notes (local Qwen3.8-27B)...", flush=True)
+    log("[local_coordination] Stage 2/3: generalizing task with recon notes (local Qwen3.8-27B)...", flush=True)
     s2_gen_start = time.time()
     try:
-        generalization = generalize_with_recon(task_specific, recon_notes)
+        generalization = generalize_with_recon(task_specific, recon_notes, infer=infer)
     except Exception as e:
+        if runtime is not None:
+            raise
         return ClaudeRunResult(
             session_id=None, final_text="", steps=list(recon_result.steps),
             cost_usd=recon_result.cost_usd, num_turns=len(recon_result.steps),
@@ -411,17 +429,17 @@ def run_claude(
     for repair_round in range(1, max_leak_repairs + 1):
         if not leaked:
             break
-        print(
+        log(
             f"[local_coordination] Stage 2/3 leak check flagged {leaked}; "
             f"attempting local self-repair ({repair_round}/{max_leak_repairs})...",
             flush=True,
         )
         try:
-            repaired_spec = rewrite_generic_spec_for_leaks(generalization.generic_spec, leaked)
+            repaired_spec = rewrite_generic_spec_for_leaks(generalization.generic_spec, leaked, infer=infer)
             generalization.generic_spec = repaired_spec
             leaked = schema_probe.find_leaked_terms(sensitive_reals, generalization.generic_spec)
         except Exception as e:
-            print(
+            log(
                 f"[local_coordination] Stage 2/3 self-repair {repair_round} failed: "
                 f"{type(e).__name__}: {e}",
                 flush=True,
@@ -429,21 +447,24 @@ def run_claude(
             break
 
     if leaked:
-        print(f"[local_coordination] Stage 2/3 ABORTED after self-repair: leaked real schema terms: {leaked}", flush=True)
+        log(f"[local_coordination] Stage 2/3 ABORTED after self-repair: leaked real schema terms: {leaked}", flush=True)
         return ClaudeRunResult(
             session_id=None, final_text="", steps=list(recon_result.steps),
             cost_usd=recon_result.cost_usd, num_turns=len(recon_result.steps),
             duration_ms=int((time.time() - start) * 1000), is_error=True,
             error_message=f"Stage 2 generalization leaked real schema terms into generic_spec: {leaked}",
         )
-    print(
+    log(
         f"[local_coordination] Stage 2/3 generalization passed leak check in {time.time() - s2_gen_start:.1f}s "
         f"(generic_spec={len(generalization.generic_spec)} chars); launching cloud coder ({cloud_engine})...",
         flush=True,
     )
 
-    stage2_cwd = tempfile.mkdtemp(prefix="local_coord_cloud_")
-    code_prompt = _CODE_WRITING_PROMPT_TEMPLATE.format(generic_spec=generalization.generic_spec)
+    stage2_cwd = scratch(prefix="local_coord_cloud_")
+    code_prompt = (
+        _CODE_WRITING_PROMPT_TEMPLATE.format(generic_spec=generalization.generic_spec)
+        if runtime is None else generalization.generic_spec
+    )
     s2_cloud_start = time.time()
     try:
         code_result = run_claude_cloud(
@@ -455,6 +476,8 @@ def run_claude(
             billing_mode=billing_mode,
         )
     except Exception as e:
+        if runtime is not None:
+            raise
         return ClaudeRunResult(
             session_id=None, final_text="", steps=list(recon_result.steps),
             cost_usd=recon_result.cost_usd, num_turns=len(recon_result.steps),
@@ -464,7 +487,7 @@ def run_claude(
         )
 
     written_files = _collect_written_files(code_result.steps, Path(stage2_cwd))
-    print(
+    log(
         f"[local_coordination] Stage 2/3 cloud coder done in {time.time() - s2_cloud_start:.1f}s "
         f"(files={sorted(written_files)}, cost=${code_result.cost_usd}, is_error={code_result.is_error})",
         flush=True,
@@ -499,7 +522,7 @@ def run_claude(
     # ------------------------------------------------------------------
     # Stage 3: Local execution with reactive `ask_cloud_code` + synthesis
     # ------------------------------------------------------------------
-    local_cwd = tempfile.mkdtemp(prefix="local_coord_exec_")
+    local_cwd = scratch(prefix="local_coord_exec_")
     real_file_names = []
     for name, content in written_files.items():
         dest = Path(local_cwd) / name
@@ -534,14 +557,14 @@ def run_claude(
         api_summary=api_summary,
     )
 
-    print(
+    log(
         f"[local_coordination] Stage 3/3: starting local execution with ask_cloud_code "
         f"(cwd={local_cwd}, files={real_file_names})...",
         flush=True,
     )
     s3_start = time.time()
     try:
-        local_result = run_claude_local(
+        local_result = local_agent(
             prompt=apply_prompt,
             cwd=local_cwd,
             tools=["Bash", "Write", "Read", "Edit", "AskCloudCode"],
@@ -554,6 +577,8 @@ def run_claude(
             condenser_max_tokens=condenser_max_tokens,
         )
     except Exception as e:
+        if runtime is not None:
+            raise
         combined_steps = [
             Step(step_index=i, tool_name=s.tool_name, tool_input=s.tool_input, result_text=s.result_text, is_error=s.is_error)
             for i, s in enumerate(list(recon_result.steps) + list(code_result.steps))
@@ -568,7 +593,7 @@ def run_claude(
         )
 
     esc_calls = sum(1 for s in local_result.steps if s.tool_name == "ask_cloud_code")
-    print(
+    log(
         f"[local_coordination] Stage 3/3 execution done in {time.time() - s3_start:.1f}s "
         f"({len(local_result.steps)} steps, ask_cloud_code_calls={esc_calls}, is_error={local_result.is_error}); "
         "summarizing steps and synthesizing final report...",
@@ -602,7 +627,7 @@ def run_claude(
     digests_by_idx: dict[int, str] = {}
     to_summarize: list[tuple[int, str, str]] = []
     for idx, command, out_text in eligible_steps:
-        if len(out_text) < 800:
+        if runtime is not None or len(out_text) < 800:
             digests_by_idx[idx] = f"Command: {command[:400]}\nOutput:\n{out_text.strip()}"
         else:
             to_summarize.append((idx, command, out_text))
@@ -648,11 +673,13 @@ def run_claude(
 
     try:
         final_text = (
-            synthesize_report(task_specific, bounded_digests, effort="medium", max_tokens=16000)
+            synthesize(task_specific, bounded_digests, effort="medium", max_tokens=16000)
             if bounded_digests
             else local_result.final_text
         )
     except Exception as e:
+        if runtime is not None:
+            raise
         costs = [c for c in (recon_result.cost_usd, code_result.cost_usd, local_result.cost_usd) if c is not None]
         return ClaudeRunResult(
             session_id=None, final_text="", steps=all_steps,

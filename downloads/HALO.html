@@ -690,6 +690,173 @@ th {
     scroll-behavior: auto;
   }
 }
+
+.taskstart {
+  max-width: 530px;
+  margin-top: clamp(10px, 8vh, 95px);
+}
+.taskstart p {
+  font-size: 16px;
+  max-width: 465px;
+  margin: 16px auto 22px;
+}
+.taskstart .primary {
+  padding: 10px 18px;
+}
+.sample-label {
+  margin: 38px auto 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.taskstart .suggestion {
+  gap: 14px;
+  line-height: 1.55;
+  padding: 15px 18px;
+}
+.taskstart .ico,
+.receipt {
+  color: var(--pine);
+}
+.taskstart .primary .ico {
+  color: white;
+}
+#new + button {
+  margin-top: 6px;
+  color: var(--muted);
+}
+#feed {
+  position: relative;
+}
+.report {
+  font:
+    18px/1.58 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.report p {
+  margin: 10px 0;
+}
+.report h3 {
+  font:
+    600 16px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  margin: 24px 0 6px;
+}
+.report code {
+  font-size: 0.82em;
+}
+.figure {
+  display: block;
+  max-width: 100%;
+  margin: 16px auto;
+}
+.receipt {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  margin: 22px 0 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.progress {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.progress p {
+  margin: 6px 0 10px;
+  color: var(--muted);
+}
+.progress .line:first-child {
+  font-weight: 550;
+}
+.progress button {
+  border: 1px solid var(--rule);
+}
+.pulse,
+.waiting {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--pine);
+}
+.waiting {
+  background: #bd7b3d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: breathe 2s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      box-shadow: 0 0 0 5px #12655220;
+    }
+  }
+}
+.fileline {
+  justify-content: space-between;
+}
+.author small,
+.fileline span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px), (max-height: 720px) {
+  .taskstart {
+    margin-top: 6px;
+  }
+  .taskstart h1 {
+    font-size: 26px;
+  }
+  .taskstart p {
+    font-size: 14px;
+    margin: 10px auto 13px;
+  }
+  .taskstart img {
+    width: 40px;
+  }
+  .taskstart .suggestion {
+    font-size: 13px;
+    padding: 11px 13px;
+  }
+  .sample-label {
+    margin-top: 22px;
+  }
+}
+
+.stage-track {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.stage-track span {
+  height: 3px;
+  flex: 1;
+  background: var(--rule);
+  border-radius: 2px;
+}
+.stage-track .filled {
+  background: #378570;
+}
+#elapsed {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.evidence {
+  font-size: 13px;
+  line-height: 1.7;
+  background: #f5f8f6;
+  color: #15493d;
+  padding: 14px 18px;
+}
+.taskstart h1 {
+  text-wrap: balance;
+}
 </style>
     <script type="module">window.HALO_SAMPLE="Plot,Sunlight (h),Growth (cm),Water (ml)\n1,9.8,11.2,174\n2,8.5,14.2,168\n3,2.6,5.0,128\n4,5.7,9.0,123\n5,9.0,14.5,108\n6,6.7,11.6,83\n7,2.4,9.2,157\n8,6.2,9.5,103\n9,8.0,14.5,166\n10,5.3,6.9,180\n11,7.3,12.1,91\n12,5.0,5.7,154\n13,3.7,6.3,112\n14,7.7,9.6,107\n15,8.1,8.5,138\n16,6.2,9.6,170\n17,6.2,14.7,96\n18,5.4,10.5,112\n19,9.4,12.1,164\n20,7.6,12.3,91\n21,4.4,7.6,152\n22,8.1,11.6,92\n23,7.7,11.4,156\n24,7.0,14.2,128\n25,8.6,9.6,88\n26,3.4,8.3,179\n27,2.4,2.8,149\n28,3.9,3.8,110\n29,7.0,11.6,154\n30,2.7,8.4,165\n31,5.0,6.8,150\n32,3.2,7.0,84\n33,4.6,6.6,148\n34,2.8,2.0,138\n35,4.5,9.6,126\n36,6.2,9.6,156\n37,2.3,2.0,164\n38,7.5,8.8,124\n39,3.1,4.2,83\n40,7.0,8.2,129\n41,7.0,12.6,117\n42,8.2,14.9,116\n43,6.8,13.6,133\n44,4.0,6.2,146\n45,2.3,6.5,133\n46,3.1,4.2,138\n47,8.2,15.6,149\n48,7.3,9.5,177\n";
 // The same constrained expression language runs built-in and provider programs.
@@ -1717,6 +1884,16 @@ async function act(action, id, target) {
   const r = active.runs[id];
   if (action !== "menu" && innerWidth <= 820) sidebar(false);
   switch (action) {
+    case "research":
+      if (cfg.research) {
+        location.hash = "";
+        location.reload();
+        return;
+      }
+      return show(
+        "Run the research agent",
+        "<p>On Apple silicon, start Docker Desktop, install uv and run</p><pre>uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python -m halo --mlx</pre><p>For an existing local model server on Mac or Linux run</p><pre>docker build -t halo-analysis:1 halo/sandbox\npython3 -m halo --local-model MODEL_ID --local-port 8080</pre><p>Use your local model ID and port. See guides/agent.md for setup.</p>",
+      );
     case "menu":
       return sidebar(
         innerWidth <= 820
@@ -1917,70 +2094,103 @@ async function act(action, id, target) {
       );
   }
 }
-modal.addEventListener("close", () => {
-  if (!modal.open) {
-    pending = null;
-    $("#content").replaceChildren();
-  }
-});
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-action]");
-  if (b && !busy)
-    act(b.dataset.action, +b.dataset.id, b).catch((err) => notify(err.message));
-});
-modal.addEventListener("cancel", (e) => {
-  if (busy) e.preventDefault();
-});
-$("#upload").onchange = async (e) => {
-  const file = e.target.files[0];
-  e.target.value = "";
-  if (!file) return;
+if (!window.HALO_SAMPLE) {
   try {
-    if (file.size > 5_000_000)
-      throw new Error("Choose a file smaller than 5 MB.");
-    const raw = await file.arrayBuffer();
-    addFile(new TextDecoder("utf-8", { fatal: true }).decode(raw), file.name);
-    preview();
-  } catch (e) {
-    notify(e.message);
+    cfg = await (await fetch("/config")).json();
+  } catch {
+    notify("Could not load workspace settings. Restart HALO and reload.");
   }
-};
-$("#ask").onsubmit = (e) => {
-  e.preventDefault();
-  if (busy) return;
-  const question = $("#question").value.trim();
-  if (!active.file) return chooseFile();
-  if (cfg.planner && question) return offerPlanner(question);
-  const plan = interpret(
-    question,
-    active.file.columns,
-    active.runs.at(-1)?.plan,
-  );
-  if (!plan) return builder(active.runs.at(-1)?.plan, question);
-  try {
-    request(plan, question);
-  } catch (e) {
-    notify(e.message);
+}
+if (cfg.research && location.hash !== "#quick") {
+  const { workspace } = await import("./research.js");
+  await workspace({
+    $,
+    esc,
+    short,
+    btn,
+    icon,
+    cfg,
+    modal,
+    show,
+    notify,
+    download,
+    sidebar,
+  });
+} else {
+  if (!window.HALO_SAMPLE) {
+    $("#new").insertAdjacentHTML(
+      "afterend",
+      btn("research", icon("code") + "Research agent"),
+    );
   }
-};
-$("#question").onkeydown = (e) => {
-  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+  modal.addEventListener("close", () => {
+    if (!modal.open) {
+      pending = null;
+      $("#content").replaceChildren();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-action]");
+    if (b && !busy)
+      act(b.dataset.action, +b.dataset.id, b).catch((err) =>
+        notify(err.message),
+      );
+  });
+  modal.addEventListener("cancel", (e) => {
+    if (busy) e.preventDefault();
+  });
+  $("#upload").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 5_000_000)
+        throw new Error("Choose a file smaller than 5 MB.");
+      const raw = await file.arrayBuffer();
+      addFile(new TextDecoder("utf-8", { fatal: true }).decode(raw), file.name);
+      preview();
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $("#ask").onsubmit = (e) => {
     e.preventDefault();
-    $("#ask").requestSubmit();
+    if (busy) return;
+    const question = $("#question").value.trim();
+    if (!active.file) return chooseFile();
+    if (cfg.planner && question) return offerPlanner(question);
+    const plan = interpret(
+      question,
+      active.file.columns,
+      active.runs.at(-1)?.plan,
+    );
+    if (!plan) return builder(active.runs.at(-1)?.plan, question);
+    try {
+      request(plan, question);
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $("#question").onkeydown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      $("#ask").requestSubmit();
+    }
+  };
+  $("#question").oninput = (e) =>
+    (e.target.rows = Math.min(4, e.target.value.split("\n").length));
+  matchMedia("(max-width:649px)").addEventListener("change", () =>
+    render(false),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && innerWidth <= 820) sidebar(false);
+  });
+  try {
+    await example();
+  } catch (e) {
+    create(null);
+    notify(e.message);
   }
-};
-$("#question").oninput = (e) =>
-  (e.target.rows = Math.min(4, e.target.value.split("\n").length));
-matchMedia("(max-width:649px)").addEventListener("change", () => render(false));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && innerWidth <= 820) sidebar(false);
-});
-try {
-  if (!window.HALO_SAMPLE) cfg = await (await fetch("/config")).json();
-  await example();
-} catch (e) {
-  create(null);
-  notify(e.message);
 }
 </script>
   </head>

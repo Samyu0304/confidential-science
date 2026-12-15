@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Timer
 import webbrowser
@@ -15,6 +16,7 @@ ROOT = Path(__file__).parent / "web"
 FILES = {
     "": "index.html",
     "app.js": "app.js",
+    "research.js": "research.js",
     "analysis.js": "analysis.js",
     "style.css": "style.css",
     "mark.svg": "mark.svg",
@@ -43,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; connect-src 'self'; "
+            "default-src 'self'; connect-src 'self'; img-src 'self' data:; "
             "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         )
         self.end_headers()
@@ -71,6 +73,28 @@ class Handler(BaseHTTPRequestHandler):
             or "Transfer-Encoding" in self.headers
         ):
             return self.reply(403, {})
+        if self.path.startswith("/research/"):
+            if not self.server.jobs:
+                return self.reply(403, {})
+            action = self.path.removeprefix("/research/")
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                if not 0 < size <= (43_000_000 if action == "start" else 1024):
+                    return self.reply(413, {})
+                data = json.loads(self.rfile.read(size))
+                if not isinstance(data, dict):
+                    raise ValueError
+                status, body = self.server.jobs.dispatch(action, data)
+            except (KeyError, TypeError, ValueError, RecursionError):
+                return self.reply(
+                    400,
+                    {
+                        "message": "Check the task and attachments. Use unique filenames, up to 12 files and 32 MB total."
+                    },
+                )
+            except Exception:
+                return self.reply(409, {"message": "This run is no longer available."})
+            return self.reply(status, body)
         if self.path == "/suggest" and self.server.planner:
             try:
                 size = int(self.headers.get("Content-Length", "0"))
@@ -98,11 +122,19 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, code)
 
 
-def server(port=0, provider=None, model=None, planner=None):
+def server(
+    port=0, provider=None, model=None, planner=None, local_model=None, local_port=8080
+):
     app = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     app.address = f"127.0.0.1:{app.server_port}"
     app.planner = planner
+    app.jobs = None
+    if local_model:
+        from .jobs import Jobs
+
+        app.jobs = Jobs(local_port, local_model, provider, model)
     app.config = {
+        "research": {"local": local_model, "port": local_port} if local_model else None,
         "planner": bool(planner),
         "token": secrets.token_urlsafe(32),
         "provider": provider,
@@ -129,7 +161,26 @@ def main():
         type=Path,
         help="trusted local GGUF chat model (requires llama-cpp-python)",
     )
+    from .apple import MODEL
+
+    local = cli.add_mutually_exclusive_group()
+    local.add_argument(
+        "--mlx",
+        nargs="?",
+        const=MODEL,
+        metavar="MODEL",
+        help="use MLX on Apple silicon (default: Qwen3 4B Instruct)",
+    )
+    local.add_argument(
+        "--local-model",
+        help="enable live HALO with a trusted local OpenAI-compatible model ID",
+    )
+    cli.add_argument(
+        "--local-port", type=int, default=8080, help="model server port on 127.0.0.1"
+    )
     args = cli.parse_args()
+    if not 1 <= args.local_port <= 65535:
+        cli.error("Choose a valid local model port.")
     if args.cloud:
         key = PROVIDERS[args.cloud][2]
         if not args.model or not os.environ.get(key):
@@ -149,10 +200,41 @@ def main():
         planner = Planner(
             Llama(model_path=str(args.planner), n_ctx=4096, verbose=False)
         )
-    with server(args.port, args.cloud, args.model, planner) as app:
+    inference = None
+    if args.mlx:
+        from .apple import load_model
+        from .runner import check_image, docker, IMAGE, Stopped
+
+        try:
+            try:
+                check_image()
+            except Stopped:
+                print("Building the HALO analysis image…", flush=True)
+                subprocess.run(
+                    docker("build", "-t", IMAGE, str(ROOT.parent / "sandbox")),
+                    check=True,
+                )
+            print(
+                "Loading the local model. The first run downloads its weights…",
+                flush=True,
+            )
+            inference = load_model(args.mlx)
+        except ImportError:
+            cli.error(
+                "Use uv run --no-project --with mlx-lm==0.32.2 python -m halo --mlx on Apple silicon."
+            )
+        except (Stopped, subprocess.SubprocessError, OSError) as e:
+            cli.error(f"Check Docker Desktop and the MLX model installation. {e}")
+        args.local_model = Path(args.mlx).name
+        args.local_port = None
+    with server(
+        args.port, args.cloud, args.model, planner, args.local_model, args.local_port
+    ) as app:
+        if inference:
+            app.jobs.inference = inference
         url = "http://" + app.address + "/"
         print(
-            f"HALO Workspace  {url}  •  {args.cloud or 'offline'}  •  Ctrl+C to stop",
+            f"HALO Workspace  {url}  •  {args.cloud or ('local agent' if args.local_model else 'offline')}  •  Ctrl+C to stop",
             flush=True,
         )
         if not args.no_browser:
