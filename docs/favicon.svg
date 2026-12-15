@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .s { stroke: #205e58; }
+    .f { fill: #205e58; }
+    @media (prefers-color-scheme: dark) {
+      .s { stroke: #63cfc1; }
+      .f { fill: #63cfc1; }
+    }
+  </style>
+  <g fill="none" stroke-linecap="round">
+    <ellipse class="s" cx="32" cy="32" rx="27" ry="15.5" stroke-dasharray="96 40" stroke-width="4.2" transform="rotate(-38 32 32)"/>
+    <ellipse class="s" cx="32" cy="32" rx="27" ry="15.5" stroke-dasharray="96 40" stroke-dashoffset="-30" stroke-width="4.2" transform="rotate(38 32 32)"/>
+    <circle class="s" cx="32" cy="32" r="8.5" stroke-width="3.4"/>
+    <circle class="f" cx="32" cy="32" r="3.2" stroke="none"/>
+  </g>
+</svg>
