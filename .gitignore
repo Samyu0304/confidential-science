@@ -23,3 +23,7 @@ protection/*/results/
 *.h5ad
 *.zip
 .DS_Store
+
+# Generated local workspace and private model weights
+/HALO.html
+*.gguf

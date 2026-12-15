@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HALO · Research workspace</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="shell">
+      <aside id="side">
+        <div class="brand">
+          <img src="/mark.svg" alt="" />HALO<button
+            class="icon"
+            data-action="menu"
+            aria-label="Hide sidebar"
+            data-icon="panel"
+          ></button>
+        </div>
+        <button id="new" data-action="new" data-icon="plus">
+          New analysis
+        </button>
+        <div class="side-title">Conversations</div>
+        <nav id="history" aria-label="Conversations"></nav>
+        <div class="datasets">
+          <div class="side-title">Local datasets</div>
+          <div id="files"></div>
+          <button data-action="import" data-icon="upload">Add dataset</button>
+        </div>
+        <div class="bottom">
+          <button data-action="help" data-icon="book">Quick guide</button>
+          <button data-action="settings" class="account">
+            <span class="avatar" data-icon="user"></span
+            ><span>Personal workspace<small id="mode"></small></span
+            ><span data-icon="gear"></span>
+          </button>
+        </div>
+      </aside>
+      <button id="shade" data-action="menu" aria-label="Close sidebar"></button>
+      <main>
+        <header>
+          <button
+            class="icon"
+            id="open"
+            data-action="menu"
+            data-icon="panel"
+            aria-label="Show sidebar"
+          ></button
+          ><img id="mini" alt="HALO" src="/mark.svg" />
+          <button id="title" data-action="manage"></button>
+          <div class="right">
+            <button data-action="audit" id="privacy" data-icon="shield">
+              Privacy log</button
+            ><button
+              data-action="export"
+              aria-label="Export report"
+              title="Export report"
+              class="icon"
+              data-icon="download"
+            ></button>
+          </div>
+        </header>
+        <div id="scroll">
+          <section id="feed" aria-label="Research conversation"></section>
+        </div>
+        <div class="dock">
+          <div class="composer">
+            <form id="ask">
+              <textarea
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                maxlength="1200"
+                id="question"
+                rows="1"
+                aria-label="Research question"
+                placeholder="Ask about your data…"
+              ></textarea>
+              <div class="tools">
+                <button
+                  class="icon"
+                  type="button"
+                  data-action="import"
+                  title="Add dataset"
+                  aria-label="Add dataset"
+                  data-icon="plus"
+                ></button
+                ><button
+                  type="button"
+                  id="dataset"
+                  data-action="data"
+                  data-icon="file"
+                ></button>
+                <button
+                  type="button"
+                  id="build"
+                  data-action="build"
+                  data-icon="sliders"
+                >
+                  Analysis
+                </button>
+                <button
+                  class="icon"
+                  id="submit"
+                  aria-label="Send question"
+                  data-icon="up"
+                ></button>
+              </div>
+            </form>
+            <div class="foot" id="foot"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <input
+      type="file"
+      id="upload"
+      accept=".csv,.tsv,text/csv,text/tab-separated-values"
+      hidden
+    />
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="dhead">
+        <h2 id="dialog-title"></h2>
+        <button
+          data-action="close"
+          class="icon"
+          data-icon="close"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Enable JavaScript to run HALO locally.</noscript>
+  </body>
+</html>

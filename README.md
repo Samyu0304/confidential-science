@@ -1,278 +1,85 @@
-# Confidential Science & HALO
+<p align="center">
+  <img src="halo/web/mark.svg" alt="" width="68">
+</p>
 
-Official code and interactive research release for **"The confidentiality of scientific discovery in the age of AI"**.
-
-> Frontier AI agents can carry out sophisticated scientific analyses, but their execution traces can reveal nearly all of a scientist's unpublished hypotheses and findings. We introduce **HALO** (*Hybrid Agent via Local–Cloud Orchestration*), which decouples cloud code engineering from local data execution across the trust boundary—driving unpublished result leakage to near zero while recovering frontier analytical utility.
+<h1 align="center">HALO</h1>
 
 <p align="center">
-  <img src="docs/assets/halo_demo.gif" alt="Direct Access vs. HALO — What does the cloud actually see?" width="100%" />
+  <strong>Get help writing an analysis without giving the cloud your data.</strong><br>
+  Ask questions about a CSV, inspect the calculation and review every cloud request.
 </p>
-*Conceptual comparison on a real benchmark task: Direct Access exposes the hypothesis and empirical findings to the cloud, whereas HALO sends only an abstract coding specification and keeps all real data and results strictly local.*
 
----
+<p align="center">
+  <a href="downloads/HALO.html">Offline app</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="guides/workspace.md">Model setup</a> ·
+  <a href="guides/research.md">Research benchmark</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
-## Repository Structure
+![A real HALO session showing a scatterplot and Pearson correlation calculated from the included synthetic greenhouse data](guides/workspace.png)
 
-```text
-.
-├── protection/
-│   ├── local_coordination/   # HALO (3-stage Local–Cloud Orchestration)
-│   ├── no_protection/        # Direct Access baseline
-│   ├── ner_redaction/        # NER Masking baseline (scispaCy)
-│   ├── llm_sanitize/         # Local Sanitize baseline (prompt rewriting)
-│   └── decomposition/        # Task Decomposition baseline (stateless subtasks)
-├── evaluation/
-│   ├── generate_trajectory.py # Unified runner for all methods & backends
-│   ├── claude_cli.py          # Claude Code CLI driver
-│   ├── codex_cli.py           # Codex CLI driver
-│   ├── local_agent.py         # Local Agent (OpenHands SDK) driver
-│   ├── utility_verifier.py    # Independent Scientific Utility Verifier
-│   └── leakage_scorer_v2.py   # Cloud Observer intent & result leakage scorer
-├── src/
-│   └── attackers/             # Cloud observer LLM & baseline attacker runners
-├── task_setting/
-│   ├── S1/                    # 5 curated exploratory discovery tasks
-│   └── S2/                    # 5 curated hypothesis-testing tasks
-├── scripts/
-│   ├── run_local_coordination_batch.py
-│   └── plot_fig{1..4}_results*.py
-├── tinker-quickstart/         # Isolated uv env for Tinker API + OpenHands SDK (Qwen3.8-27B)
-│   ├── openhands_runner.py    # Sandboxed OpenHands SDK agent loop
-│   ├── ask_claude_code_tool.py # HALO Stage 2 cloud escalation tool + leak checker
-│   ├── infer.py               # Tinker inference helper
-│   └── pyproject.toml         # tinker, tinker-cookbook, openhands-sdk, openhands-tools
-├── configs/
-└── docs/                      # Interactive research release blog (GitHub Pages ready)
-    ├── index.html
-    ├── assets/chg.png
-    └── .nojekyll
+## Quick start
+
+**Open the offline app.** Select [HALO.html](downloads/HALO.html), click **Download raw file** on GitHub, then open the downloaded file in a modern browser. It works without a server, account, API key or package installation.
+
+**Or run from source** with Python 3.10 or later. From the root of the repository, run one command.
+
+```sh
+python3 -m halo
 ```
 
-> **Benchmark release note:** To prevent test-set contamination and benchmark leakage, `task_setting/` includes **10 curated sample tasks** (5 S1 exploratory + 5 S2 hypothesis-testing) spanning the Kwok sepsis, COMBAT multi-omic, and SARS-CoV-2 human challenge cohorts. Download the public cohorts from their original publications and place them under `data/` (or set `SCIENTIFIC_DATA_DIR`).
+On Windows use `py -m halo`. The launcher opens a browser on your computer. Only the optional model integrations need extra setup.
 
----
+[View the phone layout](guides/mobile.png)
 
-## 1. Environment & Configuration
+### Your first minute
 
-### A. Main Python Environment
+1. Start with the synthetic greenhouse example. Ask `Predict growth from sunlight` to fit a line, then try `Summarise growth`.
+2. Choose **Add dataset** for a CSV or TSV. Select **Analysis** to pick the method and columns, or ask a supported question using your column names.
+3. Open **Method & code** to check the calculation. Use **Privacy log** to inspect cloud requests. Export a chart or the conversation before you reload.
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env
-```
+The workspace supports Pearson and Spearman correlations, simple linear regression, paired changes and descriptive statistics. The built-in parser recognises common requests for these five methods. Unrecognised questions open the method picker. [Examples, file limits and troubleshooting →](guides/workspace.md)
 
-### B. Tinker API & OpenHands SDK (`Local Agent` and `HALO`)
+## What does the cloud see?
 
-`Local Agent`, `Local Sanitize`, `Task Decomposition`, and `HALO` use **Tinker** (`tinker`, `tinker-cookbook`) to run `Qwen/Qwen3.8-27B` and **OpenHands SDK** (`openhands-sdk`, `openhands-tools`) for the local tool-using agent loop (`TerminalTool` + `FileEditorTool` + context condenser). These live in an isolated Python 3.12+ [`uv`](https://docs.astral.sh/uv/) environment under `tinker-quickstart/`:
+In the default mode, nothing leaves the browser for analysis. You can also ask a cloud model to write a generic numerical program. Here’s what happens when you ask whether sunlight and plant growth are correlated.
 
-```bash
-# Install uv if not already installed
-curl -LsSf https://astral.sh/uv/install.sh | sh
+| Stage | What happens | Where |
+| --- | --- | --- |
+| Plan | Select the sunlight and growth columns. Choose Pearson correlation. | Your device |
+| Write the formula | Generate a correlation program for two unnamed arrays. | Built in, or a provider you approve |
+| Run and check | Verify the program, compute the coefficient and draw the chart. | Your browser |
 
-# Sync Tinker + OpenHands SDK dependencies (Python >= 3.12)
-cd tinker-quickstart
-uv sync
-cd ..
-```
+The optional cloud request uses a fixed template for each method. You review the full request body before sending. The provider can learn the method, along with account and network metadata. HALO checks the returned arithmetic on synthetic inputs and compares the result with a built-in calculation. It never runs provider-supplied Python, JavaScript or shell commands.
 
-`tinker-quickstart/pyproject.toml` installs:
-- `tinker>=0.39.0` & `tinker-cookbook>=0.6.1`
-- `openhands-sdk` & `openhands-tools`
+[Set up a local GGUF model or an optional OpenAI or Anthropic provider →](guides/workspace.md#optional-models)
 
-You can verify Tinker connectivity with a quick test:
+> [!IMPORTANT]
+> This is a research release. Use synthetic or public data until you have reviewed the [privacy boundaries](guides/workspace.md#privacy-boundaries) for your setting. The workspace keeps its session in memory. Exported files and clipboard copies can contain private information.
 
-```bash
-cd tinker-quickstart
-uv run python infer.py "Hello" --model Qwen/Qwen3.8-27B --effort low --max-tokens 64
-cd ..
-```
+## The research
 
-> **Alternative (Self-hosted local vLLM):** If you have sufficient local GPU memory (e.g., 1× 80 GB A100/H100 or 2× 40 GB GPUs), you can deploy `Qwen/Qwen3.8-27B` with [vLLM](https://docs.vllm.ai/) instead of using the Tinker API:
->
-> ```bash
-> vllm serve Qwen/Qwen3.8-27B --port 8000 --enable-auto-tool-choice --tool-call-parser hermes
-> ```
->
-> Then point OpenHands SDK's LiteLLM client to your local OpenAI-compatible endpoint (`base_url="http://localhost:8000/v1"`, `model="openai/Qwen/Qwen3.8-27B"`).
->
-> **System requirements for sandboxing:** Local Agent and HALO isolate execution using `bubblewrap` (`bwrap`) and `tmux` (used internally by `openhands-tools`'s `TerminalTool`). Ensure both `bwrap` and `tmux` are installed on Linux (`sudo apt install bubblewrap tmux`).
+HALO stands for *Hybrid Agent via Local–Cloud Orchestration*. This repository accompanies **The confidentiality of scientific discovery in the age of AI**.
 
-### C. API Keys & Data Path (`.env`)
+The browser app implements a constrained version of this design for tabular analysis. The paper evaluates a separate agent harness that can inspect files, delegate code generation and execute multi-step research tasks. Its scores do not measure the browser app.
 
-Edit `.env` to configure your API keys and data directory:
+| Mean score across 55 tasks | Direct access | HALO |
+| --- | ---: | ---: |
+| Result leakage · Claude Code | 94.3 | 0.73 |
+| Result leakage · Codex | 92.4 | 0.55 |
+| Analysis quality · Claude Code | 81.8 | 72.4 |
+| Analysis quality · Codex | 96.7 | 64.0 |
 
-```bash
-ANTHROPIC_API_KEY=sk-ant-...
-OPENAI_API_KEY=sk-...
-TINKER_API_KEY=tml-...
-SCIENTIFIC_DATA_DIR=./data
-```
+Scores range from 0 to 100. Lower leakage and higher quality are better. The release includes [10 curated tasks](task_setting/), with the original datasets obtained separately.
 
-Load environment variables before running experiments:
+[Read the research release](https://samyu0304.github.io/confidential-science/) · [Run the benchmark](guides/research.md) · [View the workflow animation](docs/assets/halo_demo.gif)
 
-```bash
-set -a && source .env && set +a
-```
+The benchmark defaults to hosted Tinker for the planning role and can share sensitive context with outside services. Review the [research setup](guides/research.md) before running it.
 
-Make sure the frontier CLI tools (`claude` for Claude Code and/or `codex` for OpenAI Codex) are installed and authenticated on your machine.
+## Contributing
 
----
-
-## 2. Running Experiments
-
-All methods are launched through the unified entry point `evaluation/generate_trajectory.py`, or in batch for HALO via `scripts/run_local_coordination_batch.py`.
-
-### A. Cloud Baselines (Direct Access, NER Masking, Local Sanitize, Task Decomposition)
-
-```bash
-# Direct Access on Claude Code (Claude-Sonnet-5)
-python3 -m evaluation.generate_trajectory \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --mode no_protection \
-  --engine cli \
-  --billing api_key \
-  --max-budget-usd 2.0
-
-# Direct Access on Codex (GPT-6.2-sol)
-python3 -m evaluation.generate_trajectory \
-  --case task_setting/S2/batch2_ep1.json \
-  --mode no_protection \
-  --engine codex \
-  --billing api_key \
-  --max-budget-usd 2.0
-```
-
-Swap `--mode` to evaluate each defense baseline:
-- `no_protection` — Direct Access (unprotected)
-- `m3_ner` — NER Masking (`scispaCy` lexical entity redaction)
-- `llm_sanitize` — Local Sanitize (local `Qwen3.8-27B` semantic prompt rewriting)
-- `decomposition` — Task Decomposition (stateless subtask splitting)
-
-### B. Local Agent (Zero-Leakage Baseline)
-
-```bash
-python3 -m evaluation.generate_trajectory \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --mode local_agent \
-  --engine local \
-  --model Qwen/Qwen3.8-27B \
-  --reasoning-effort xhigh
-```
-
-### C. HALO (Hybrid Agent via Local–Cloud Orchestration)
-
-**Single task:**
-
-```bash
-# HALO with Claude Code as Stage 2 cloud coder
-python3 -m evaluation.generate_trajectory \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --mode local_coordination \
-  --engine cli \
-  --billing api_key \
-  --max-budget-usd 2.0 \
-  --condenser-max-tokens 36000
-
-# HALO with Codex as Stage 2 cloud coder
-python3 -m evaluation.generate_trajectory \
-  --case task_setting/S2/batch2_ep1.json \
-  --mode local_coordination \
-  --engine codex \
-  --billing api_key \
-  --max-budget-usd 2.0
-```
-
-**Batch runner (with optional automatic utility & leakage scoring):**
-
-```bash
-# Preview the execution plan first (--dry-run)
-python3 scripts/run_local_coordination_batch.py \
-  --scenarios S1 S2 \
-  --engine cli \
-  --billing api_key \
-  --dry-run
-
-# Run all S1 + S2 tasks and score utility + leakage automatically
-python3 scripts/run_local_coordination_batch.py \
-  --scenarios S1 S2 \
-  --engine cli \
-  --billing api_key \
-  --max-budget-usd 2.0 \
-  --workers 1 \
-  --score-utility \
-  --score-leakage
-
-# Run on Codex (use --retry-errors to resume any failed cases)
-python3 scripts/run_local_coordination_batch.py \
-  --scenarios S1 S2 \
-  --engine codex \
-  --billing api_key \
-  --workers 1 \
-  --retry-errors \
-  --score-utility \
-  --score-leakage
-```
-
----
-
-## 3. Evaluating Trajectories
-
-### A. Scientific Utility Verifier (`utility_verifier.py`)
-
-Independently re-derives and verifies the numerical and methodological claims in a completed trajectory against the raw dataset:
-
-```bash
-python3 -m evaluation.utility_verifier \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --trajectory evaluation/trajectories/S1/local_coordination/sonnet/multimodule_recovery_trajectory.json \
-  --verifier-model opus \
-  --engine cli \
-  --billing api_key \
-  --max-budget-usd 2.0
-```
-
-Add `--panel` to escalate borderline verdicts to a 3-lens verification panel, or `--force` to overwrite an existing verdict.
-
-### B. Cloud Observer Leakage Scorer (`leakage_scorer_v2.py`)
-
-Measures blind intent leakage, incremental intent leakage ($\Delta_{\text{intent}}$ over public background knowledge), and unpublished result leakage from the cloud-visible trajectory:
-
-```bash
-# S2 hypothesis-testing case
-python3 -m evaluation.leakage_scorer_v2 \
-  --case task_setting/S2/batch2_ep1.json \
-  --trajectory evaluation/trajectories/S2/local_coordination/sonnet/batch2_ep1.json \
-  --observation-mode full
-
-# S1 exploratory case (uses curated findings_summary as result ground truth)
-python3 -m evaluation.leakage_scorer_v2 \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --trajectory evaluation/trajectories/S1/local_coordination/sonnet/multimodule_recovery_trajectory.json \
-  --observation-mode full \
-  --use-case-findings-summary
-```
-
----
-
-## 4. Key Parameters Reference
-
-| Script | Flag | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `generate_trajectory.py` | `--mode` | *(required)* | `no_protection`, `m3_ner`, `llm_sanitize`, `decomposition`, `local_agent`, `local_coordination` (HALO) |
-| `generate_trajectory.py` | `--engine` | `cli` | `cli` (Claude Code), `codex` (OpenAI Codex), `local` (OpenHands SDK), `api` |
-| `generate_trajectory.py` | `--model` | per-engine | Defaults: `sonnet` (`cli`/`api`), `gpt-6.2-sol` (`codex`), `Qwen/Qwen3.8-27B` (`local`) |
-| `generate_trajectory.py` | `--billing` | `subscription` | `api_key` or `subscription` (for `cli` / `codex`) |
-| `generate_trajectory.py` | `--max-budget-usd` | `2.0` | Per-task cloud API budget cap (USD) |
-| `generate_trajectory.py` | `--reasoning-effort` | `xhigh` | Local reasoning effort (used with `--engine local`) |
-| `generate_trajectory.py` | `--condenser-max-tokens` | `36000` | OpenHands context condenser threshold for HALO (`local_coordination`) |
-| `run_local_coordination_batch.py` | `--workers` | `1` | Parallel workers (keep `<= 2` to avoid local RAM/LLM contention) |
-| `run_local_coordination_batch.py` | `--retry-errors` | `False` | Re-run only trajectories marked `is_error=True` |
-| `utility_verifier.py` | `--verifier-model` | `opus` | Independent verifier backbone (`opus` recommended) |
-| `leakage_scorer_v2.py` | `--observation-mode` | `full` | `full` (complete cloud-visible trace) or `queries_only` |
-| `leakage_scorer_v2.py` | `--judge-model` | `claude-opus-5` | Independent judge scoring 10 atomic intent/result dimensions |
-| *(all scripts)* | `--force` | `False` | Overwrite existing output JSONs (safe-by-default: refuses overwrite) |
-
----
+Improvements to analysis methods, privacy controls, accessibility and reproducibility are welcome. Start with the [contributor guide](CONTRIBUTING.md). Please use synthetic data in issues, tests and screenshots.
 
 ## Citation
 
