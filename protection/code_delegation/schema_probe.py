@@ -22,8 +22,6 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import pandas as pd
-
 # A column is treated as categorical (and its real values exhaustively
 # enumerated) if it has at most this many distinct values -- covers things
 # like sample_id/source/diagnosis/sex/batch/broad_annot, not continuous
@@ -114,6 +112,8 @@ def probe_file(path_str: str) -> FileSchema:
         return FileSchema(path=path_str, kind="feature_list", note="reported via its matrix's FileSchema")
 
     if logical_path.suffix in (".tsv", ".csv"):
+        import pandas as pd
+
         sep = "\t" if logical_path.suffix == ".tsv" else ","
         try:
             head = pd.read_csv(path, sep=sep, nrows=5)

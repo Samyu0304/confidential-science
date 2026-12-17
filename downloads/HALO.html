@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="en">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HALO · Research workspace</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyAgY2xhc3M9ImhhbG8tbWFyayIgdmlld0JveD0iMCAwIDY0IDY0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyOCIgcnk9IjE2IiBzdHJva2U9IiMyMDVlNTgiIHN0cm9rZS1kYXNoYXJyYXk9Ijk2IDQyIiBzdHJva2Utd2lkdGg9IjQuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDMyIDMyKSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSIxNiIgc3Ryb2tlPSIjMjA1ZTU4IiBzdHJva2UtZGFzaGFycmF5PSI5NiA0MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9Ii0zMCIgc3Ryb2tlLXdpZHRoPSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDM4IDMyIDMyKSI+PC9lbGxpcHNlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjgiIHN0cm9rZT0iIzIwNWU1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIGZpbGw9IiMyMDVlNTgiIHI9IjIuNSIgc3Ryb2tlPSJub25lIj48L2NpcmNsZT48L2c+PC9zdmc+Cg==" />
+    <style>:root {
+  --ink: #1c302d;
+  --muted: #61716d;
+  --rule: #e1e7e3;
+  --pine: #126552;
+  --mint: #e4f1ea;
+  --paper: #f6f8f6;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  transition: background 0.15s;
+}
+button:hover {
+  background: #e8efeb;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #328673;
+  outline-offset: 2px;
+}
+svg.ico {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--muted);
+  flex: none;
+}
+[hidden] {
+  display: none !important;
+}
+#shell {
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+}
+aside {
+  width: 252px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px;
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+  overflow-y: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  padding: 20px 5px 24px;
+  gap: 9px;
+  font-size: 20px;
+  letter-spacing: 0.025em;
+  font-weight: 620;
+}
+.brand img {
+  width: 32px;
+}
+.brand button,
+.right,
+#build,
+.account > span:last-child {
+  margin-left: auto;
+}
+#new,
+.primary,
+#submit {
+  background: var(--pine);
+  color: white;
+  font-weight: 500;
+}
+#new {
+  height: 42px;
+  flex: none;
+  justify-content: flex-start;
+  padding-left: 15px;
+}
+#new:hover,
+.primary:hover,
+#submit:hover {
+  background: #084c3d;
+}
+.side-title {
+  font-size: 12px;
+  font-weight: 550;
+  color: #71807b;
+  margin: 30px 10px 7px;
+}
+aside button {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 13px;
+  gap: 10px;
+  text-align: left;
+}
+aside button.active {
+  color: #125d4e;
+  background: #e1eee7;
+  font-weight: 550;
+}
+aside button span:first-of-type:not(.avatar),
+.clip,
+#title span,
+#dataset span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.datasets {
+  margin-bottom: 20px;
+}
+.datasets button[data-action="import"] {
+  color: var(--muted);
+}
+.bottom {
+  margin-top: auto;
+  padding-bottom: 13px;
+}
+.account {
+  margin-top: 10px;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 17px 4px 4px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  background: #dfeae4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #255b50;
+}
+small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+header,
+.tools,
+.dhead,
+.line,
+.row,
+.cardhead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  min-height: 65px;
+  padding: 0 24px;
+  border-bottom: 1px solid #edf0ed;
+}
+#title {
+  font-weight: 550;
+  min-width: 0;
+  font-size: 15px;
+  padding: 7px;
+}
+.right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: none;
+}
+#privacy {
+  border: 1px solid var(--rule);
+  color: #295e52;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 18px;
+}
+#mini,
+#shade,
+#open,
+.collapsed aside {
+  display: none;
+}
+.collapsed #open,
+.collapsed #mini {
+  display: block;
+}
+#mini {
+  width: 24px;
+}
+#scroll {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  scroll-behavior: smooth;
+}
+#feed,
+.composer {
+  width: min(752px, 90%);
+  margin: auto;
+}
+#feed {
+  padding: 36px 0 12px;
+}
+.turn {
+  padding-bottom: 28px;
+}
+.bubble {
+  width: fit-content;
+  max-width: 87%;
+  margin-left: auto;
+  padding: 12px 18px;
+  background: #eff3f0;
+  border-radius: 20px 20px 5px 20px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.author {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+  margin: 25px 0 10px;
+}
+.author img {
+  width: 26px;
+}
+.author small {
+  margin-left: 5px;
+  font-size: 12px;
+  color: #657c74;
+}
+.answer {
+  font:
+    19px/1.55 Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.answer b {
+  font-weight: normal;
+  color: #09634e;
+}
+.card {
+  margin-top: 18px;
+  border: 1px solid #dbe4df;
+  box-shadow: 0 2px 5px #17392a05;
+  border-radius: 16px;
+  padding: 17px 20px 0;
+  overflow: hidden;
+}
+.cardhead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-weight: 550;
+  font-size: 15px;
+}
+.cardhead small {
+  margin-top: 2px;
+}
+.badge {
+  font-size: 12px;
+  color: #246657;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge svg.ico {
+  width: 14px;
+}
+.chart {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.chart text {
+  font:
+    12px -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  fill: #657771;
+}
+.chart circle {
+  transition: opacity 0.15s;
+}
+.chart circle:hover {
+  opacity: 1;
+  stroke: #073e32;
+  stroke-width: 2;
+}
+.chart .axis {
+  fill: #3b514b;
+  font-size: 12px;
+}
+.cardfooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  padding: 7px 0;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 4px;
+}
+.cardfooter button,
+.actions button {
+  font-size: 12px;
+  padding: 6px;
+  color: var(--muted);
+}
+.cardfooter .ico,
+.actions .ico {
+  width: 15px;
+  height: 15px;
+}
+.actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.actions button:first-child {
+  margin-left: -6px;
+}
+.dock {
+  padding: 12px 0 0;
+  background: white;
+}
+#ask {
+  border: 1px solid #c8d7cf;
+  padding: 14px 13px 10px;
+  border-radius: 20px;
+  box-shadow: 0 3px 16px #122c2210;
+}
+#ask:focus-within {
+  border-color: #548477;
+}
+textarea {
+  display: block;
+  border: none;
+  outline: none !important;
+  resize: none;
+  width: 100%;
+  background: none;
+  padding: 2px 5px;
+  line-height: 1.5;
+  font-size: 16px;
+  max-height: 110px;
+}
+.tools {
+  margin-top: 16px;
+  gap: 5px;
+}
+.tools button:not(.icon) {
+  font-size: 13px;
+  color: #44625b;
+  min-width: 0;
+}
+#dataset {
+  background: #f1f5f2;
+  max-width: 48%;
+}
+#submit {
+  border-radius: 50%;
+}
+.foot {
+  text-align: center;
+  padding: 10px 0 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#notice {
+  background: #193c34;
+  color: white;
+  border-radius: 12px;
+  position: fixed;
+  left: 50%;
+  bottom: 145px;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  width: max-content;
+  max-width: 88%;
+  z-index: 5;
+}
+dialog {
+  border: none;
+  color: inherit;
+  border-radius: 18px;
+  box-shadow: 0 16px 75px #0c211c20;
+  width: min(550px, 94%);
+  max-height: 87dvh;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #0f262342;
+}
+.dhead {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+#content {
+  overflow-wrap: anywhere;
+}
+#content p {
+  margin: 12px 0;
+  color: #425752;
+}
+#content h3 {
+  margin-top: 20px;
+  font-size: 14px;
+}
+#content button {
+  border: 1px solid var(--rule);
+  margin-top: 8px;
+}
+#content .primary {
+  border-color: var(--pine);
+}
+label {
+  font-size: 13px;
+  font-weight: 550;
+  display: block;
+  margin: 14px 0 5px;
+}
+select,
+input[type="text"] {
+  width: 100%;
+  border: 1px solid #ccdad3;
+  padding: 10px;
+  border-radius: 8px;
+  background: white;
+  font-size: 15px;
+}
+.row {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+pre {
+  background: #f2f6f4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.table {
+  overflow: auto;
+  max-height: 300px;
+  margin: 12px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+th,
+td {
+  white-space: nowrap;
+  padding: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.error,
+.danger {
+  color: #9c3b30;
+}
+.start {
+  margin: 7vh auto 0;
+  max-width: 570px;
+  text-align: center;
+}
+.start img {
+  width: 52px;
+}
+.start h1 {
+  font:
+    32px Georgia,
+    serif;
+  margin: 12px 0;
+}
+.start p {
+  color: var(--muted);
+  margin: 15px 0;
+}
+.suggestion {
+  border: 1px solid var(--rule);
+  padding: 13px;
+  width: 100%;
+  justify-content: flex-start;
+  margin: 5px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#content button.suggestion {
+  margin: 3px 0;
+}
+@media (min-width: 821px) and (max-height: 810px) {
+  #feed {
+    padding: 18px 0 0;
+  }
+  .author {
+    margin: 14px 0 7px;
+  }
+  .card {
+    margin-top: 12px;
+    padding-top: 11px;
+  }
+  .turn {
+    padding-bottom: 0;
+  }
+  .dock {
+    padding-top: 5px;
+  }
+  .tools {
+    margin-top: 9px;
+  }
+  .foot {
+    padding: 6px 0;
+  }
+  .chart {
+    max-height: 235px;
+  }
+}
+@media (max-width: 820px) {
+  #shell:not(.expanded) aside {
+    display: none;
+  }
+  .expanded aside {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 4;
+  }
+  .expanded #shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #11282042;
+    z-index: 3;
+    border-radius: 0;
+  }
+  #open,
+  #mini {
+    display: block;
+  }
+  header {
+    min-height: 54px;
+    padding: 0 9px;
+    gap: 3px;
+  }
+  #title {
+    font-size: 13px;
+  }
+  .right {
+    gap: 1px;
+  }
+  #feed,
+  .composer {
+    width: 92%;
+  }
+  #feed {
+    padding-top: 20px;
+  }
+  .bubble {
+    font-size: 15px;
+  }
+  .author {
+    margin-top: 18px;
+  }
+  .answer {
+    font-size: 17px;
+  }
+  .card {
+    padding: 12px 10px 0;
+  }
+  .cardhead {
+    font-size: 14px;
+  }
+  .turn {
+    padding-bottom: 7px;
+  }
+  #ask {
+    padding: 10px;
+  }
+  .tools {
+    gap: 1px;
+    margin-top: 11px;
+  }
+  .foot {
+    font-size: 11px;
+    padding: 7px 0 10px;
+  }
+  .dock {
+    padding-top: 6px;
+  }
+}
+@media (max-width: 530px) {
+  #privacy,
+  #build {
+    font-size: 0 !important;
+    gap: 0;
+    padding: 7px;
+  }
+  #privacy {
+    border: 0;
+  }
+  .tools #dataset {
+    max-width: 58%;
+  }
+  .cardfooter {
+    font-size: 11px;
+  }
+  .cardhead .badge {
+    font-size: 11px;
+  }
+  .author small {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scroll {
+    scroll-behavior: auto;
+  }
+}
+
+.taskstart {
+  max-width: 530px;
+  margin-top: clamp(10px, 8vh, 95px);
+}
+.taskstart p {
+  font-size: 16px;
+  max-width: 465px;
+  margin: 16px auto 22px;
+}
+.taskstart .primary {
+  padding: 10px 18px;
+}
+.sample-label {
+  margin: 38px auto 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.taskstart .suggestion {
+  gap: 14px;
+  line-height: 1.55;
+  padding: 15px 18px;
+}
+.taskstart .ico,
+.receipt {
+  color: var(--pine);
+}
+.taskstart .primary .ico {
+  color: white;
+}
+#new + button {
+  margin-top: 6px;
+  color: var(--muted);
+}
+#feed {
+  position: relative;
+}
+.report {
+  font:
+    18px/1.58 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.report p {
+  margin: 10px 0;
+}
+.report h3 {
+  font:
+    600 16px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  margin: 24px 0 6px;
+}
+.report code {
+  font-size: 0.82em;
+}
+.figure {
+  display: block;
+  max-width: 100%;
+  margin: 16px auto;
+}
+.receipt {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  margin: 22px 0 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.progress {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.progress p {
+  margin: 6px 0 10px;
+  color: var(--muted);
+}
+.progress .line:first-child {
+  font-weight: 550;
+}
+.progress button {
+  border: 1px solid var(--rule);
+}
+.pulse,
+.waiting {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--pine);
+}
+.waiting {
+  background: #bd7b3d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: breathe 2s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      box-shadow: 0 0 0 5px #12655220;
+    }
+  }
+}
+.fileline {
+  justify-content: space-between;
+}
+.author small,
+.fileline span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px), (max-height: 720px) {
+  .taskstart {
+    margin-top: 6px;
+  }
+  .taskstart h1 {
+    font-size: 26px;
+  }
+  .taskstart p {
+    font-size: 14px;
+    margin: 10px auto 13px;
+  }
+  .taskstart img {
+    width: 40px;
+  }
+  .taskstart .suggestion {
+    font-size: 13px;
+    padding: 11px 13px;
+  }
+  .sample-label {
+    margin-top: 22px;
+  }
+}
+
+.stage-track {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.stage-track span {
+  height: 3px;
+  flex: 1;
+  background: var(--rule);
+  border-radius: 2px;
+}
+.stage-track .filled {
+  background: #378570;
+}
+#elapsed {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.evidence {
+  font-size: 13px;
+  line-height: 1.7;
+  background: #f5f8f6;
+  color: #15493d;
+  padding: 14px 18px;
+}
+.taskstart h1 {
+  text-wrap: balance;
+}
+</style>
+    <script type="module">window.HALO_SAMPLE="Plot,Sunlight (h),Growth (cm),Water (ml)\n1,9.8,11.2,174\n2,8.5,14.2,168\n3,2.6,5.0,128\n4,5.7,9.0,123\n5,9.0,14.5,108\n6,6.7,11.6,83\n7,2.4,9.2,157\n8,6.2,9.5,103\n9,8.0,14.5,166\n10,5.3,6.9,180\n11,7.3,12.1,91\n12,5.0,5.7,154\n13,3.7,6.3,112\n14,7.7,9.6,107\n15,8.1,8.5,138\n16,6.2,9.6,170\n17,6.2,14.7,96\n18,5.4,10.5,112\n19,9.4,12.1,164\n20,7.6,12.3,91\n21,4.4,7.6,152\n22,8.1,11.6,92\n23,7.7,11.4,156\n24,7.0,14.2,128\n25,8.6,9.6,88\n26,3.4,8.3,179\n27,2.4,2.8,149\n28,3.9,3.8,110\n29,7.0,11.6,154\n30,2.7,8.4,165\n31,5.0,6.8,150\n32,3.2,7.0,84\n33,4.6,6.6,148\n34,2.8,2.0,138\n35,4.5,9.6,126\n36,6.2,9.6,156\n37,2.3,2.0,164\n38,7.5,8.8,124\n39,3.1,4.2,83\n40,7.0,8.2,129\n41,7.0,12.6,117\n42,8.2,14.9,116\n43,6.8,13.6,133\n44,4.0,6.2,146\n45,2.3,6.5,133\n46,3.1,4.2,138\n47,8.2,15.6,149\n48,7.3,9.5,177\n";
+// The same constrained expression language runs built-in and provider programs.
+// No source strings, dynamic property access, file operations or callbacks.
+const methods = {
+  pearson: "Pearson correlation",
+  spearman: "Spearman correlation",
+  regression: "Linear regression",
+  change: "Paired change",
+  summary: "Summary statistics",
+};
+const subtract = ["sub", "y", "x"];
+const correlation = (a, b) => [
+  "div",
+  ["cov", a, b],
+  ["mul", ["sd", a], ["sd", b]],
+];
+const slope = ["div", ["cov", "x", "y"], ["mul", ["sd", "x"], ["sd", "x"]]];
+const programs = {
+  pearson: { r: correlation("x", "y") },
+  spearman: { rho: correlation(["rank", "x"], ["rank", "y"]) },
+  regression: {
+    slope,
+    intercept: ["sub", ["mean", "y"], ["mul", slope, ["mean", "x"]]],
+  },
+  change: { mean: ["mean", subtract], sd: ["sd", subtract] },
+  summary: {
+    mean: ["mean", "x"],
+    median: ["median", "x"],
+    sd: ["sd", "x"],
+    min: ["min", "x"],
+    max: ["max", "x"],
+  },
+};
+
+const fail = (message) => {
+  throw new Error(message);
+};
+const mean = (a) => a.reduce((s, n) => s + n, 0) / a.length;
+const cov = (a, b) => {
+  const x = mean(a),
+    y = mean(b);
+  return (
+    a.reduce((sum, v, i) => sum + (v - x) * (b[i] - y), 0) / (a.length - 1)
+  );
+};
+function ranks(a) {
+  const order = a.map((_, i) => i).sort((i, j) => a[i] - a[j]),
+    out = [];
+  for (let i = 0, j; i < a.length; i = j) {
+    j = i + 1;
+    while (j < a.length && a[order[j]] === a[order[i]]) j++;
+    for (let k = i; k < j; k++) out[order[k]] = (i + 1 + j) / 2;
+  }
+  return out;
+}
+const unary = {
+  mean,
+  rank: ranks,
+  sd: (a) => Math.sqrt(cov(a, a)),
+  median: (a) => {
+    const b = [...a].sort((x, y) => x - y);
+    return (
+      (b[Math.floor(a.length / 2)] + b[Math.floor((a.length - 1) / 2)]) / 2
+    );
+  },
+  min: (a) => a.reduce((x, y) => Math.min(x, y)),
+  max: (a) => a.reduce((x, y) => Math.max(x, y)),
+};
+const binary = {
+  add: (a, b) => a + b,
+  sub: (a, b) => a - b,
+  mul: (a, b) => a * b,
+  div: (a, b) => a / b,
+};
+const invalid = () =>
+  fail("Invalid program. Nothing was executed as source code.");
+function evaluate(code, x, y) {
+  let budget = 120;
+  function visit(expr, depth = 0) {
+    if (--budget < 0 || depth > 12) invalid();
+    if (expr === "x") return x;
+    if (expr === "y" && y) return y;
+    if (!Array.isArray(expr) || typeof expr[0] !== "string") invalid();
+    const op = expr[0],
+      a = visit(expr[1], depth + 1);
+    if (Object.hasOwn(unary, op) && expr.length === 2 && Array.isArray(a))
+      return unary[op](a);
+    if (expr.length !== 3) invalid();
+    const b = visit(expr[2], depth + 1);
+    if (op === "cov" && Array.isArray(a) && Array.isArray(b)) return cov(a, b);
+    if (!Object.hasOwn(binary, op)) invalid();
+    const fn = binary[op];
+    if (!Array.isArray(a) && !Array.isArray(b)) return fn(a, b);
+    return x.map((_, i) =>
+      fn(Array.isArray(a) ? a[i] : a, Array.isArray(b) ? b[i] : b),
+    );
+  }
+  return Object.fromEntries(
+    Object.entries(code).map(([k, v]) => [k, visit(v)]),
+  );
+}
+function execute(method, x, y, code = programs[method]) {
+  const local = programs[method];
+  if (
+    !code ||
+    !Object.hasOwn(programs, method) ||
+    JSON.stringify(Object.keys(code).sort()) !==
+      JSON.stringify(Object.keys(local).sort())
+  )
+    invalid();
+  function check(a, b) {
+    const expected = evaluate(local, a, b);
+    if (!Object.values(expected).every(Number.isFinite))
+      fail(
+        "Undefined result. Check the scale and choose columns with variation.",
+      );
+    if (code === local) return expected;
+    const result = evaluate(code, a, b);
+    for (const [key, v] of Object.entries(expected)) {
+      if (
+        !Number.isFinite(result[key]) ||
+        Math.abs(result[key] - v) > 1e-8 * Math.max(1, Math.abs(v))
+      )
+        fail("Program failed local verification. Try the built-in method.");
+    }
+    return result;
+  }
+  if (code !== local) {
+    check([2, 3, 3, 8, 12], [6, 7, 2, 9, 3]);
+    check([-4, 0, 5, 2], [14, 10, 9, 9]);
+  }
+  return check(x, y);
+}
+
+function parse(text) {
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  if (text.includes("\0")) fail("Choose a UTF-8 CSV or TSV file.");
+  const sep = text.split("\n", 1)[0].includes("\t") ? "\t" : ",";
+  const rows = [];
+  let row = [],
+    field = "",
+    quoted = false,
+    closed = false;
+  for (let i = 0; i <= text.length; i++) {
+    const c = text[i] ?? "\n";
+    if (quoted) {
+      if (c !== '"') field += c;
+      else if (text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = false;
+        closed = true;
+      }
+    } else if (c === sep || c === "\n") {
+      row.push(field.trim());
+      field = "";
+      closed = false;
+      if (row.length > 150) fail("Use at most 150 columns.");
+      if (c === "\n") {
+        if (row.some(Boolean) || row.length > 1) rows.push(row);
+        row = [];
+        if (rows.length > 50001 || rows.length * rows[0]?.length > 1000000)
+          fail("Use at most 50,000 rows and one million cells.");
+      }
+    } else if (!field && !closed && c === '"') quoted = true;
+    else if (closed || c === '"')
+      fail("Check the quotation marks in your file.");
+    else field += c;
+  }
+  if (quoted || rows.length < 3)
+    fail("Include a header and at least two rows. Check quoted fields.");
+  const headers = rows.shift();
+  if (
+    headers.some((h) => !h || h.length > 120) ||
+    new Set(headers.map((h) => h.toLowerCase())).size !== headers.length
+  )
+    fail("Use unique, nonempty column names up to 120 characters.");
+  if (rows.some((r) => r.length !== headers.length))
+    fail("Every row must match the header width.");
+  const columns = headers
+    .map((name, i) => {
+      const values = rows.map((r) =>
+        /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(r[i])
+          ? Number(r[i])
+          : NaN,
+      );
+      return { name, values, count: values.filter(Number.isFinite).length };
+    })
+    .filter((c) => c.count >= 2);
+  if (!columns.length)
+    fail("Each analysis needs a column with at least two numbers.");
+  return { headers, rows, columns };
+}
+function paired(data, plan) {
+  const a = data.columns[plan.x],
+    b = data.columns[plan.y];
+  const single = plan.method === "summary";
+  if (!a || (!single && (!b || a === b)))
+    fail("Select two different numeric columns.");
+  const x = [],
+    y = [];
+  a.values.forEach((v, i) => {
+    if (Number.isFinite(v) && (single || Number.isFinite(b.values[i]))) {
+      x.push(v);
+      if (!single) y.push(b.values[i]);
+    }
+  });
+  if (x.length < 2)
+    fail("Fewer than two complete rows. Check missing or nonnumeric cells.");
+  return { x, y: single ? null : y, excluded: data.rows.length - x.length };
+}
+
+// Parse common requests locally. Ambiguous prompts go to the analysis builder.
+function interpret(text, cols, previous) {
+  const q = text.toLowerCase();
+  const method = /spearman|rank correlation/.test(q)
+    ? "spearman"
+    : /regress|predict|slope|linear fit/.test(q)
+      ? "regression"
+      : /paired|change|difference|before and after/.test(q)
+        ? "change"
+        : /summar|mean|median|average|distribution|describe|standard deviation/.test(
+              q,
+            )
+          ? "summary"
+          : /correlat|relationship|relate|association|pearson|track/.test(q)
+            ? "pearson"
+            : null;
+  if (!method) return null;
+  const found = cols
+    .map(({ name }, i) => {
+      const short = name
+        .toLowerCase()
+        .replace(/\s*[([][^)\]]*[)\]]$/, "")
+        .trim();
+      const phrase = (
+        q.includes(name.toLowerCase()) ? name.toLowerCase() : short
+      ).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return {
+        i,
+        pos: phrase
+          ? q.search(
+              new RegExp(
+                "(?<![\\p{L}\\p{N}_])" + phrase + "(?![\\p{L}\\p{N}_])",
+                "u",
+              ),
+            )
+          : -1,
+      };
+    })
+    .filter((v) => v.pos >= 0)
+    .sort((a, b) => a.pos - b.pos);
+  if (
+    !found.length &&
+    /^(?:(?:try|use|now|run) )?(?:spearman|pearson|linear regression|paired change)(?: correlation)?[.?!]?$/i.test(
+      q.trim(),
+    ) &&
+    previous &&
+    method !== "summary" &&
+    previous.method !== "summary"
+  )
+    return { ...previous, method };
+  if (found.length !== (method === "summary" ? 1 : 2)) return null;
+  let x = found[0].i,
+    y = found[1]?.i;
+  if (
+    method === "regression" &&
+    /\b(from|on|using)\b/.test(q.slice(found[0].pos, found[1].pos))
+  )
+    [x, y] = [y, x];
+  return { method, x, y };
+}
+
+// Exact two-sided null tail for independent bivariate normal pairs:
+// I_(1-r²)((n-2)/2, 1/2). The beta normaliser uses half-integer recurrence.
+function pearsonP(r, n) {
+  if (n < 3) return null;
+  if (Math.abs(r) >= 1) return 0;
+  if (r === 0) return 1;
+  const a = (n - 2) / 2,
+    b = 0.5;
+  let norm = n % 2 ? Math.PI : 2;
+  for (let k = n % 2 ? 0.5 : 1; k < a; k++) norm *= k / (k + 0.5);
+  const t = r * r;
+  const scale = Math.exp(a * Math.log1p(-t) + b * Math.log(t)) / norm;
+  const p =
+    1 - t < (a + 1) / (a + b + 2)
+      ? (scale * betaFraction(a, b, 1 - t)) / a
+      : 1 - (scale * betaFraction(b, a, t)) / b;
+  return Math.max(0, Math.min(1, p));
+}
+
+// Evaluate the continued fraction on the faster-converging side.
+function betaFraction(a, b, x) {
+  const safe = (z) => (Math.abs(z) < 1e-280 ? 1e-280 : z);
+  let c = 1,
+    d = 1 / safe(1 - (x * (a + b)) / (a + 1)),
+    value = d;
+  function update(v) {
+    d = 1 / safe(1 + v * d);
+    c = safe(1 + v / c);
+    value *= c * d;
+    return c * d;
+  }
+  for (let m = 1; m <= 500; m++) {
+    const k = a + 2 * m;
+    update((m * (b - m) * x) / ((k - 1) * k));
+    const factor = update((-(a + m) * (a + b + m) * x) / (k * (k + 1)));
+    if (Math.abs(factor - 1) < 1e-13) return value;
+  }
+  fail("The p-value did not converge for these inputs.");
+}
+
+
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const short = (s) => (s.length > 36 ? s.slice(0, 34) + "…" : s);
+const fmt = (x) =>
+  Number(x.toPrecision(4)).toLocaleString("en-US", {
+    maximumSignificantDigits: 4,
+  });
+const symbols = {
+  panel: "M4 4h16v16H4zM10 4v16",
+  plus: "M12 5v14M5 12h14",
+  close: "M6 6l12 12M18 6 6 18",
+  file: "M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8",
+  upload: "M5 15v5h14v-5M12 15V3M7 8l5-5 5 5",
+  user: "M5 20a7 6 0 0 1 14 0M12 4a4 4 0 1 0 .01 0",
+  gear: "M12 9a3 3 0 1 0 .01 0M9 4l1-2h4l1 2 3 1 2 3-1 3v2l1 3-2 3-3 1-1 2h-4l-1-2-3-1-2-3 1-3v-2L4 8l2-3z",
+  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  shield: "M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6",
+  download: "M5 16v4h14v-4M12 3v12M7 10l5 5 5-5",
+  up: "M12 20V4M5 11l7-7 7 7",
+  sliders:
+    "M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+  chat: "M20 11a8 8 0 0 1-11 8l-6 2 2-6a8 8 0 1 1 15-4z",
+  copy: "M9 9h11v12H9zM5 16H3V3h11v2",
+  down: "M6 9l6 6 6-6",
+  chart: "M3 4v16h18M7 15l5-6 4 3 5-7",
+  code: "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
+};
+const icon = (k) =>
+  '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="' +
+  symbols[k] +
+  '"/></svg>';
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((e) => e.insertAdjacentHTML("afterbegin", icon(e.dataset.icon)));
+const btn = (a, label, cls = "", id = "") =>
+  '<button class="' +
+  cls +
+  '" data-action="' +
+  a +
+  '" data-id="' +
+  id +
+  '">' +
+  label +
+  "</button>";
+let cfg = { requests: {} },
+  sessions = [],
+  files = [],
+  active,
+  cloud = false,
+  busy = false,
+  timer,
+  pending;
+const log = [];
+const modal = $("#modal");
+function show(title, body) {
+  $("#dialog-title").textContent = title;
+  $("#content").innerHTML = body;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+function notify(msg) {
+  if (modal.open) {
+    let e = $("#content .error");
+    if (!e) {
+      e = document.createElement("p");
+      e.className = "error";
+      $("#content").append(e);
+    }
+    e.textContent = msg;
+    e.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  clearTimeout(timer);
+  $("#notice").textContent = msg;
+  $("#notice").hidden = false;
+  timer = setTimeout(() => ($("#notice").hidden = true), 5000);
+}
+function download(name, text, type = "text/plain") {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function create(file, title = "New analysis") {
+  if (active && !active.file && !active.runs.length)
+    sessions = sessions.filter((s) => s !== active);
+  active = { file, title, runs: [] };
+  sessions.unshift(active);
+  $("#question").value = "";
+  render();
+}
+function addFile(text, name) {
+  const data = parse(text);
+  const file = { ...data, name, text };
+  files.push(file);
+  create(file, name.replace(/\.[^.]+$/, ""));
+}
+function delimit(values) {
+  let min = values.reduce((a, b) => Math.min(a, b)),
+    max = values.reduce((a, b) => Math.max(a, b));
+  const gap = (max - min) * 0.09 || Math.abs(min) * 0.1 || 1;
+  return [min - gap, max + gap];
+}
+function chart(run) {
+  const { x, y, method, result, a, b } = run;
+  const narrow = innerWidth < 650,
+    W = narrow ? 350 : 700,
+    H = narrow ? 230 : 258,
+    L = 50,
+    R = W - 15,
+    T = 19,
+    B = H - 48;
+  const hist = method === "summary" || method === "change";
+  let X = x,
+    Y = y,
+    counts = [],
+    xlabel = a,
+    ylabel = b;
+  if (hist) {
+    const vals = y ? y.map((v, i) => v - x[i]) : x;
+    xlabel = y ? "Paired difference" : a;
+    ylabel = "Count";
+    const [mn, mx] = delimit(vals),
+      n = Math.min(20, Math.ceil(Math.sqrt(x.length)));
+    counts = Array(n).fill(0);
+    vals.forEach(
+      (v) =>
+        counts[
+          Math.min(n - 1, Math.max(0, Math.floor((n * (v - mn)) / (mx - mn))))
+        ]++,
+    );
+    X = [mn, mx];
+    Y = [0, ...counts];
+  }
+  const [x0, x1] = hist ? X : delimit(X),
+    [y0, y1] = hist ? [0, Math.max(...counts)] : delimit(Y);
+  const px = (v) => L + ((v - x0) / (x1 - x0)) * (R - L),
+    py = (v) => B - ((v - y0) / (y1 - y0)) * (B - T);
+  const line = (x, y, u, v, c, w = 1) =>
+    '<line x1="' +
+    x +
+    '" y1="' +
+    y +
+    '" x2="' +
+    u +
+    '" y2="' +
+    v +
+    '" stroke="' +
+    c +
+    '" stroke-width="' +
+    w +
+    '"/>';
+  const label = (x, y, t, anchor = "middle") =>
+    '<text x="' +
+    x +
+    '" y="' +
+    y +
+    '" text-anchor="' +
+    anchor +
+    '">' +
+    esc(t) +
+    "</text>";
+  function ticks(min, max, n) {
+    const base = 10 ** Math.floor(Math.log10((max - min) / n)),
+      step = base * [1, 2, 2.5, 5, 10].find((v) => v * base >= (max - min) / n);
+    return Array.from(
+      { length: n + 2 },
+      (_, i) => (Math.ceil(min / step) + i) * step,
+    ).filter((v) => v <= max);
+  }
+  const tick = (v) =>
+    String(+v.toPrecision(3)).length > 6
+      ? v.toExponential(1)
+      : String(+v.toPrecision(3));
+  let svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" class="chart" viewBox="0 0 ' +
+    W +
+    " " +
+    H +
+    '" role="img" aria-label="' +
+    esc(hist ? "Distribution of " + xlabel : a + " versus " + b) +
+    '">';
+  for (const v of ticks(y0, y1, 5)) {
+    if (hist && !Number.isInteger(v)) continue;
+    svg +=
+      line(L, py(v), R, py(v), "#e4ebe7") +
+      label(L - 9, py(v) + 4, tick(v), "end");
+  }
+  for (const v of ticks(x0, x1, narrow ? 4 : 8))
+    svg += label(px(v), B + 17, tick(v));
+  svg += line(L, B, R, B, "#c0cfc7") + label((L + R) / 2, H - 5, short(xlabel));
+  svg +=
+    '<text transform="translate(12 ' +
+    (B + T) / 2 +
+    ') rotate(-90)" text-anchor="middle">' +
+    esc(short(ylabel)) +
+    "</text>";
+  if (hist) {
+    counts.forEach((n, i) => {
+      const width = (R - L) / counts.length;
+      svg +=
+        '<rect x="' +
+        (L + i * width + 1) +
+        '" y="' +
+        py(n) +
+        '" width="' +
+        (width - 2) +
+        '" height="' +
+        (B - py(n)) +
+        '" fill="#368b77"><title>' +
+        n +
+        " rows</title></rect>";
+    });
+  } else {
+    if (method !== "spearman") {
+      const fit =
+        method === "regression" ? result : execute("regression", x, y);
+      const at = (t) => py(fit.slope * t + fit.intercept);
+      svg +=
+        '<svg x="' +
+        L +
+        '" y="' +
+        T +
+        '" width="' +
+        (R - L) +
+        '" height="' +
+        (B - T) +
+        '" overflow="hidden">' +
+        line(0, at(x0) - T, R - L, at(x1) - T, "#cc7848", 2) +
+        "</svg>";
+    }
+    for (let i = 0; i < x.length; i += Math.ceil(x.length / 1000))
+      svg +=
+        '<circle cx="' +
+        px(x[i]) +
+        '" cy="' +
+        py(y[i]) +
+        '" r="' +
+        (x.length > 200 ? 2 : narrow ? 3.7 : 4.7) +
+        '" stroke="white" stroke-width="1" fill="#157966" opacity=".82"><title>' +
+        fmt(x[i]) +
+        ", " +
+        fmt(y[i]) +
+        "</title></circle>";
+  }
+  return svg + "</svg>";
+}
+function describe({ a, b, result: r, method, x }) {
+  const n = x.length;
+  if (method === "summary")
+    return (
+      a +
+      " averaged " +
+      fmt(r.mean) +
+      " across " +
+      n +
+      " rows. The median was " +
+      fmt(r.median) +
+      ", with values from " +
+      fmt(r.min) +
+      " to " +
+      fmt(r.max) +
+      " and a sample standard deviation of " +
+      fmt(r.sd) +
+      "."
+    );
+  if (method === "change")
+    return (
+      "Across " +
+      n +
+      " pairs, the mean change from " +
+      a +
+      " to " +
+      b +
+      " was " +
+      fmt(r.mean) +
+      " (sample SD " +
+      fmt(r.sd) +
+      "). Each row counts as one pair."
+    );
+  if (method === "regression")
+    return (
+      "A one-unit increase in " +
+      a +
+      " corresponds to a fitted change of " +
+      fmt(r.slope) +
+      " in " +
+      b +
+      ". The intercept is " +
+      fmt(r.intercept) +
+      " (" +
+      n +
+      " rows)."
+    );
+  const v = r.r ?? r.rho;
+  return (
+    "Across " +
+    n +
+    " observations, " +
+    a +
+    " and " +
+    b +
+    " showed " +
+    (v === 0 ? "no" : v > 0 ? "a positive" : "a negative") +
+    " " +
+    (method === "pearson" ? "linear" : "rank") +
+    " correlation (" +
+    (method === "pearson" ? "r" : "ρ") +
+    " = " +
+    fmt(v) +
+    (r.twoSidedP == null
+      ? ""
+      : r.twoSidedP < 0.001
+        ? ", p < 0.001"
+        : ", p = " + fmt(r.twoSidedP)) +
+    "). This association alone cannot establish causation."
+  );
+}
+function turn(run, i) {
+  const plot = run.method !== "summary" && run.method !== "change";
+  const caption =
+    run.method === "spearman"
+      ? "Raw observations"
+      : plot
+        ? "Least-squares fit"
+        : "Rows per interval";
+  return (
+    '<article class="turn"><div class="bubble">' +
+    esc(run.question) +
+    '</div><div class="author"><img src="data:image/svg+xml;base64,PHN2ZyAgY2xhc3M9ImhhbG8tbWFyayIgdmlld0JveD0iMCAwIDY0IDY0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyOCIgcnk9IjE2IiBzdHJva2U9IiMyMDVlNTgiIHN0cm9rZS1kYXNoYXJyYXk9Ijk2IDQyIiBzdHJva2Utd2lkdGg9IjQuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDMyIDMyKSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSIxNiIgc3Ryb2tlPSIjMjA1ZTU4IiBzdHJva2UtZGFzaGFycmF5PSI5NiA0MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9Ii0zMCIgc3Ryb2tlLXdpZHRoPSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDM4IDMyIDMyKSI+PC9lbGxpcHNlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjgiIHN0cm9rZT0iIzIwNWU1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIGZpbGw9IiMyMDVlNTgiIHI9IjIuNSIgc3Ryb2tlPSJub25lIj48L2NpcmNsZT48L2c+PC9zdmc+Cg==" alt="">HALO<small>' +
+    esc(
+      run.provider
+        ? run.provider + " program · Local execution"
+        : "Local analysis",
+    ) +
+    '</small></div><p class="answer">' +
+    esc(run.answer) +
+    "</p>" +
+    '<div class="card"><div class="cardhead"><div>' +
+    methods[run.method] +
+    "<small>" +
+    esc(run.file) +
+    (run.sample ? " · Synthetic" : "") +
+    " · " +
+    run.x.length +
+    " complete rows" +
+    (run.excluded ? " · " + run.excluded + " excluded" : "") +
+    '</small></div><span class="badge">' +
+    icon("shield") +
+    'Data on device</span></div><div class="graph">' +
+    chart(run) +
+    "</div>" +
+    '<div class="cardfooter"><span>' +
+    caption +
+    (plot && run.x.length > 1000 ? " · sampled points" : "") +
+    "</span>" +
+    btn("inspect", icon("code") + "Method &amp; code", "", i) +
+    "</div></div>" +
+    '<div class="actions">' +
+    btn("copy", icon("copy") + "Copy", "", i) +
+    btn("save", icon("download") + "Chart", "", i) +
+    btn("again", icon("sliders") + "Adjust", "", i) +
+    "</div></article>"
+  );
+}
+function welcome() {
+  return (
+    '<div class="start"><img src="data:image/svg+xml;base64,PHN2ZyAgY2xhc3M9ImhhbG8tbWFyayIgdmlld0JveD0iMCAwIDY0IDY0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyOCIgcnk9IjE2IiBzdHJva2U9IiMyMDVlNTgiIHN0cm9rZS1kYXNoYXJyYXk9Ijk2IDQyIiBzdHJva2Utd2lkdGg9IjQuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDMyIDMyKSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSIxNiIgc3Ryb2tlPSIjMjA1ZTU4IiBzdHJva2UtZGFzaGFycmF5PSI5NiA0MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9Ii0zMCIgc3Ryb2tlLXdpZHRoPSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDM4IDMyIDMyKSI+PC9lbGxpcHNlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjgiIHN0cm9rZT0iIzIwNWU1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIGZpbGw9IiMyMDVlNTgiIHI9IjIuNSIgc3Ryb2tlPSJub25lIj48L2NpcmNsZT48L2c+PC9zdmc+Cg==" alt=""><h1>What would you like to explore?</h1>' +
+    (active.file
+      ? "<p>" +
+        esc(active.file.name) +
+        " · " +
+        active.file.rows.length +
+        " rows</p>" +
+        btn(
+          "build",
+          icon("chart") + "Choose a method and columns",
+          "suggestion",
+        ) +
+        btn("data", icon("file") + "Inspect the first rows", "suggestion")
+      : "<p>Start with a local CSV or TSV. Your rows stay in this tab.</p>" +
+        btn("import", icon("upload") + "Choose a dataset", "primary") +
+        " " +
+        btn("example", "Try the example")) +
+    "</div>"
+  );
+}
+function render(scroll = true) {
+  const file = active.file;
+  $("#question").placeholder = cfg.planner
+    ? "Ask your local model about these columns…"
+    : "Ask about your data…";
+  $("#history").innerHTML = sessions
+    .map((s, i) =>
+      btn(
+        "select",
+        icon("chat") + "<span>" + esc(s.title) + "</span>",
+        s === active ? "active" : "",
+        i,
+      ),
+    )
+    .join("");
+  $("#files").innerHTML = files
+    .map((f, i) =>
+      btn(
+        "file",
+        icon("file") + "<span>" + esc(f.name) + "</span>",
+        f === file ? "active" : "",
+        i,
+      ),
+    )
+    .join("");
+  $("#title").innerHTML =
+    "<span>" + esc(active.title) + "</span>" + icon("down");
+  $("#dataset").innerHTML =
+    icon("file") + "<span>" + esc(file?.name || "Select dataset") + "</span>";
+  $("#mode").textContent = cloud ? "Review before sending" : "Local only";
+  $("#feed").innerHTML = active.runs.length
+    ? active.runs.map(turn).join("")
+    : welcome();
+  $("#foot").textContent =
+    (cloud ? "Review required before cloud use" : "Local mode") +
+    " · " +
+    (log.length
+      ? log.length + " cloud request(s) this session"
+      : "No cloud requests") +
+    " · Clears on reload";
+  if (scroll)
+    $("#scroll").scrollTo({
+      top: active.runs.length > 1 ? $("#scroll").scrollHeight : 0,
+      behavior: "instant",
+    });
+}
+function run(plan, question, code, provider) {
+  const file = active.file,
+    { x, y, excluded } = paired(file, plan);
+  const result = execute(plan.method, x, y, code);
+  if (plan.method === "pearson")
+    result.twoSidedP = pearsonP(result.r, x.length);
+  const a = file.columns[plan.x].name,
+    b = y ? file.columns[plan.y].name : null;
+  const entry = {
+    sample: !!file.sample,
+    ...plan,
+    x,
+    y,
+    excluded,
+    result,
+    a,
+    b,
+    plan,
+    question,
+    code: code || programs[plan.method],
+    provider,
+    file: file.name,
+  };
+  entry.answer = describe(entry);
+  if (!active.runs.length && active.title !== "Sunlight and growth")
+    active.title = short(question);
+  active.runs.push(entry);
+  $("#question").value = "";
+  $("#question").rows = 1;
+  render();
+}
+function request(plan, question) {
+  paired(active.file, plan);
+  pending = { plan, question };
+  if (!cloud) {
+    run(plan, question);
+    modal.close();
+    return;
+  }
+  const cols = active.file.columns;
+  const binding =
+    esc(cols[plan.x].name) +
+    (plan.method === "summary" ? "" : " and " + esc(cols[plan.y].name));
+  show(
+    "Review cloud request",
+    "<h3>" +
+      methods[plan.method] +
+      " · " +
+      binding +
+      "</h3><p>Only this fixed request body goes to " +
+      esc(cfg.provider) +
+      ". It reveals the method. The provider also receives normal network and account metadata. API charges may apply.</p><pre>" +
+      esc(JSON.stringify(cfg.requests[plan.method], null, 2)) +
+      '</pre><div class="row">' +
+      btn("offline", "Run locally instead") +
+      btn("confirm", "Send once", "primary") +
+      "</div>",
+  );
+}
+async function generate() {
+  const { plan, question } = pending;
+  const item = {
+    method: plan.method,
+    status: "Requested",
+    time: new Date().toLocaleTimeString(),
+  };
+  log.push(item);
+  busy = true;
+  show(
+    "Generating a program",
+    "<p>Waiting for " +
+      esc(cfg.provider) +
+      "… HALO checks the returned formula against synthetic examples before running it locally.</p>",
+  );
+  try {
+    const res = await fetch("/program/" + plan.method, {
+      method: "POST",
+      headers: { "X-Halo-Token": cfg.token },
+    });
+    if (!res.ok)
+      throw new Error(
+        "No usable provider response. Check your key, model and network.",
+      );
+    const code = await res.json();
+    run(plan, question, code, cfg.provider);
+    item.status = "Verified";
+    modal.close();
+  } catch (e) {
+    item.status = "Failed";
+    show(
+      "Cloud run stopped",
+      "<p>" +
+        esc(e.message) +
+        "</p><p>No additional request was sent.</p>" +
+        btn("offline", "Run locally instead", "primary"),
+    );
+  } finally {
+    busy = false;
+    render(false);
+  }
+}
+function builder(plan, typed = "", suggested = false) {
+  if (!active.file) return chooseFile();
+  const cols = active.file.columns;
+  const options = cols
+    .map(
+      (c, i) =>
+        '<option value="' +
+        i +
+        '">' +
+        esc(c.name) +
+        " (" +
+        c.count +
+        ")</option>",
+    )
+    .join("");
+  show(
+    "Choose an analysis",
+    (suggested
+      ? "<p>Your local model suggested this plan. Check the method and column order before continuing.</p>"
+      : typed
+        ? "<p>I couldn’t confidently match that question. Select the calculation and check the columns below.</p>"
+        : "") +
+      '<label for="method">Method</label><select id="method">' +
+      Object.entries(methods)
+        .map(([k, v]) => '<option value="' + k + '">' + v + "</option>")
+        .join("") +
+      "</select>" +
+      '<label for="x">First column (x)</label><select id="x">' +
+      options +
+      '</select><div id="second"><label for="y">Second column (y)</label><select id="y">' +
+      options +
+      '</select></div><p id="hint"></p><div class="row">' +
+      btn("apply", cloud ? "Review request" : "Run analysis", "primary") +
+      "</div>",
+  );
+  $("#method").value =
+    plan?.method || (cols.length === 1 ? "summary" : "pearson");
+  $("#x").value = plan?.x ?? 0;
+  $("#y").value = plan?.y ?? 1;
+  function hint() {
+    const method = $("#method").value;
+    $("#second").hidden = method === "summary";
+    $("#hint").textContent =
+      {
+        pearson: "Measure the linear association between x and y.",
+        spearman: "Compare ranks, using average ranks for ties.",
+        change:
+          "Subtract x from y in each row. Use matched observations with the same units.",
+        summary: "Compute mean, median, range and sample standard deviation.",
+        regression: "Fit a straight line predicting y from x.",
+      }[method] + " Incomplete rows are excluded.";
+  }
+  $("#method").onchange = hint;
+  hint();
+}
+function offerPlanner(question) {
+  pending = { question };
+  show(
+    "Interpret on this computer",
+    '<p>Send this question and the numeric column names to your local GGUF model at 127.0.0.1? No rows are included. You can review the suggestion before running it.</p><div class="row">' +
+      btn("build", "Choose manually") +
+      btn("suggest", "Ask local model", "primary") +
+      "</div>",
+  );
+}
+async function suggest() {
+  busy = true;
+  show(
+    "Planning locally",
+    "<p>Choosing a method and matching column names…</p>",
+  );
+  try {
+    const body = JSON.stringify({
+      question: pending.question,
+      columns: active.file.columns.map((c) => c.name),
+    });
+    const res = await fetch("/suggest", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Halo-Token": cfg.token,
+      },
+      body,
+    });
+    const plan = await res.json();
+    if (res.ok && Object.hasOwn(methods, plan.method)) builder(plan, "", true);
+    else builder(null, pending.question);
+  } catch {
+    builder(null, pending.question);
+  } finally {
+    busy = false;
+  }
+}
+function chooseFile() {
+  show(
+    "Choose a local dataset",
+    "<p>CSV or TSV, up to 5 MB. Use a header row and at least two observations. The file stays in this tab.</p>" +
+      files
+        .map((f, i) => btn("file", icon("file") + esc(f.name), "suggestion", i))
+        .join("") +
+      '<div class="row">' +
+      btn("example", "Use example") +
+      btn("import", "Choose file", "primary") +
+      "</div>",
+  );
+}
+function preview() {
+  const d = active.file;
+  if (!d) return chooseFile();
+  const cells = (row, tag) =>
+    "<tr>" +
+    row.map((c) => "<" + tag + ">" + esc(c) + "</" + tag + ">").join("") +
+    "</tr>";
+  show(
+    d.name,
+    "<p>" +
+      d.rows.length +
+      " rows · " +
+      d.columns.length +
+      ' numeric columns · First 8 rows</p><div class="table"><table><thead>' +
+      cells(d.headers, "th") +
+      "</thead><tbody>" +
+      d.rows
+        .slice(0, 8)
+        .map((r) => cells(r, "td"))
+        .join("") +
+      '</tbody></table></div><div class="row">' +
+      btn("choose", "Switch file") +
+      btn("build", "Analyse", "primary") +
+      "</div>",
+  );
+}
+function dataReport(r) {
+  return [
+    r.question,
+    r.answer,
+    "File: " + r.file + (r.sample ? " (synthetic)" : ""),
+    "Method: " + methods[r.method],
+    "x: " + r.a,
+    ...(r.b ? ["y: " + r.b] : []),
+    "Rows used: " + r.x.length + "; excluded: " + r.excluded,
+    JSON.stringify(r.result),
+    "Program: " + (r.provider || "built in"),
+    JSON.stringify(r.code),
+  ].join("\n");
+}
+function sidebar(open) {
+  $("#shell").className = open ? "expanded" : "collapsed";
+}
+async function example() {
+  let file = files.find((f) => f.sample);
+  if (!file) {
+    addFile(
+      window.HALO_SAMPLE ?? (await (await fetch("/light.csv")).text()),
+      "greenhouse.csv",
+    );
+    file = active.file;
+    file.sample = true;
+  } else create(file);
+  active.title = "Sunlight and growth";
+  run(
+    { method: "pearson", x: 1, y: 2 },
+    "How strongly is sunlight correlated with plant growth?",
+  );
+}
+async function act(action, id, target) {
+  const r = active.runs[id];
+  if (action !== "menu" && innerWidth <= 820) sidebar(false);
+  switch (action) {
+    case "research":
+      if (cfg.research) {
+        location.hash = "";
+        location.reload();
+        return;
+      }
+      return show(
+        "Run the research agent",
+        "<p>On Apple silicon, start Docker Desktop, install uv and run</p><pre>uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python -m halo --mlx</pre><p>For an existing local model server on Mac or Linux run</p><pre>docker build -t halo-analysis:1 halo/sandbox\npython3 -m halo --local-model MODEL_ID --local-port 8080</pre><p>Use your local model ID and port. See guides/agent.md for setup.</p>",
+      );
+    case "menu":
+      return sidebar(
+        innerWidth <= 820
+          ? !$("#shell").classList.contains("expanded")
+          : $("#shell").classList.contains("collapsed"),
+      );
+    case "close":
+      return modal.close();
+    case "new": {
+      const file = active.file;
+      create(file);
+      $("#question").focus();
+      return;
+    }
+    case "example":
+      modal.close();
+      return example();
+    case "import":
+      return $("#upload").click();
+    case "choose":
+      return chooseFile();
+    case "data":
+      return preview();
+    case "select":
+      active = sessions[id];
+      $("#question").value = "";
+      return render();
+    case "file":
+      modal.close();
+      if (active.file !== files[id]) create(files[id]);
+      return preview();
+    case "build":
+      return builder(active.runs.at(-1)?.plan);
+    case "again":
+      return builder(r.plan);
+    case "apply": {
+      const method = $("#method").value,
+        x = $("#x").selectedIndex,
+        y = $("#y").selectedIndex;
+      const names = active.file.columns;
+      return request(
+        { method, x, y },
+        methods[method] +
+          " for " +
+          names[x].name +
+          (method === "summary" ? "" : " and " + (names[y]?.name || "")),
+      );
+    }
+    case "suggest":
+      return suggest();
+    case "confirm":
+      return generate();
+    case "offline":
+      run(pending.plan, pending.question);
+      return modal.close();
+    case "copy":
+      await navigator.clipboard.writeText(r.answer);
+      return notify("Copied answer");
+    case "save": {
+      const plot = target
+        .closest(".turn")
+        .querySelector("svg.chart")
+        .cloneNode(true);
+      const [, , width, height] = plot.getAttribute("viewBox").split(" ");
+      plot.setAttribute("width", width);
+      plot.setAttribute("height", height);
+      plot.querySelectorAll("text").forEach((e) => {
+        e.setAttribute("font-family", "sans-serif");
+        e.setAttribute("font-size", "12");
+        e.setAttribute("fill", "#314d43");
+      });
+      return download(
+        "halo-chart.svg",
+        new XMLSerializer().serializeToString(plot),
+        "image/svg+xml",
+      );
+    }
+    case "export":
+      if (!active.runs.length)
+        return notify("Run an analysis before exporting.");
+      return download(
+        "halo-report.txt",
+        active.title + "\n\n" + active.runs.map(dataReport).join("\n\n---\n\n"),
+      );
+    case "inspect":
+      return show(
+        "Method & code",
+        "<p>" +
+          esc(methods[r.method]) +
+          " · " +
+          r.x.length +
+          " complete rows · " +
+          r.excluded +
+          " excluded</p><p>x = " +
+          esc(r.a) +
+          (r.b ? "<br>y = " + esc(r.b) : "") +
+          "</p><pre>" +
+          esc(JSON.stringify(r.result, null, 2)) +
+          "</pre><h3>" +
+          (r.provider ? "Verified cloud" : "Built-in") +
+          " formula</h3><pre>" +
+          esc(JSON.stringify(r.code, null, 2)) +
+          "</pre><p>Sample statistics use n − 1. No adjustment for other variables is made.</p>" +
+          (r.method === "pearson"
+            ? "<p>The two-sided p-value is calculated locally for at least three independent pairs, assuming bivariate normality and zero population correlation under the null. No multiple-testing correction is applied.</p>"
+            : ""),
+      );
+    case "manage":
+      return show(
+        "Conversation",
+        '<label for="rename">Name</label><input type="text" id="rename" maxlength="70" value="' +
+          esc(active.title) +
+          '"><div class="row">' +
+          btn("delete", "Delete conversation", "danger") +
+          btn("rename", "Save", "primary") +
+          "</div><p>Deleting a conversation leaves the file available in this tab.</p>",
+      );
+    case "rename":
+      active.title = $("#rename").value.trim() || active.title;
+      modal.close();
+      return render(false);
+    case "delete":
+      if (!confirm("Delete this conversation from the session?")) return;
+      sessions = sessions.filter((x) => x !== active);
+      modal.close();
+      if (!sessions.length) return create(null);
+      active = sessions[0];
+      return render();
+    case "audit":
+      return show(
+        "Privacy log",
+        "<p>Data rows and results are processed in this tab. If enabled, the local model can see the question and numeric column names after approval. Only approved generic programming requests can leave this workspace.</p>" +
+          (log.length
+            ? log
+                .map(
+                  (item) =>
+                    "<h3>" +
+                    esc(item.time) +
+                    " · " +
+                    item.status +
+                    "</h3><pre>" +
+                    esc(JSON.stringify(cfg.requests[item.method], null, 2)) +
+                    "</pre>",
+                )
+                .join("")
+            : "<p>No cloud requests this session.</p>") +
+          "<p>This log records attempts by HALO, not other browser or system traffic. Closing or reloading clears the session. Exported files and clipboard copies remain.</p>" +
+          btn("settings", "Workspace settings"),
+      );
+    case "settings":
+      return show(
+        "Personal workspace",
+        "<h3>Program source</h3><p>Built-in programs run offline. Cloud mode asks a provider for a generic formula after you review the request. The method can still reveal research intent.</p>" +
+          btn(
+            "local",
+            (cloud ? "" : "✓ ") + "Built-in · Local only",
+            "suggestion",
+          ) +
+          (cfg.provider
+            ? btn(
+                "cloud",
+                (cloud ? "✓ " : "") + esc(cfg.provider + " · " + cfg.model),
+                "suggestion",
+              )
+            : "<p>Cloud mode is disabled. To enable it, start HALO with a provider key and model as described in the README.</p>") +
+          "<h3>Session</h3><p>Nothing is saved automatically. Export reports before reloading.</p>" +
+          btn("clear", "Clear workspace", "danger"),
+      );
+    case "cloud":
+    case "local":
+      cloud = action === "cloud";
+      modal.close();
+      render(false);
+      return notify(
+        cloud ? "Review required for each cloud request" : "Local only",
+      );
+    case "clear":
+      return show(
+        "Clear this session?",
+        "<p>Remove all files, conversations and log entries from this tab?</p>" +
+          btn("reset", "Clear session", "danger"),
+      );
+    case "reset":
+      files = [];
+      sessions = [];
+      log.length = 0;
+      pending = null;
+      $("#content").replaceChildren();
+      cloud = false;
+      modal.close();
+      return create(null);
+    case "help":
+      return show(
+        "Quick guide",
+        "<p>Start with the synthetic greenhouse data or add a local CSV or TSV. The question box recognises five methods and column names. Use Analysis to choose columns explicitly.</p><pre>Correlate sunlight and growth\nPredict growth from sunlight\nSpearman correlation of water and growth\nSummarise growth\nPaired change from before to after</pre><p>For paired change, name the earlier measurement first. Use compatible units. A follow-up such as “Try Spearman” reuses the last pair.</p><p>The opening analysis uses synthetic data and runs locally. Click the filename to inspect your rows. Use the download icon to save the active conversation.</p>" +
+          btn("example", "Load example") +
+          btn("settings", "Settings"),
+      );
+  }
+}
+if (!window.HALO_SAMPLE) {
+  try {
+    cfg = await (await fetch("/config")).json();
+  } catch {
+    notify("Could not load workspace settings. Restart HALO and reload.");
+  }
+}
+if (cfg.research && location.hash !== "#quick") {
+  const { workspace } = await import("./research.js");
+  await workspace({
+    $,
+    esc,
+    short,
+    btn,
+    icon,
+    cfg,
+    modal,
+    show,
+    notify,
+    download,
+    sidebar,
+  });
+} else {
+  if (!window.HALO_SAMPLE) {
+    $("#new").insertAdjacentHTML(
+      "afterend",
+      btn("research", icon("code") + "Research agent"),
+    );
+  }
+  modal.addEventListener("close", () => {
+    if (!modal.open) {
+      pending = null;
+      $("#content").replaceChildren();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-action]");
+    if (b && !busy)
+      act(b.dataset.action, +b.dataset.id, b).catch((err) =>
+        notify(err.message),
+      );
+  });
+  modal.addEventListener("cancel", (e) => {
+    if (busy) e.preventDefault();
+  });
+  $("#upload").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 5_000_000)
+        throw new Error("Choose a file smaller than 5 MB.");
+      const raw = await file.arrayBuffer();
+      addFile(new TextDecoder("utf-8", { fatal: true }).decode(raw), file.name);
+      preview();
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $("#ask").onsubmit = (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const question = $("#question").value.trim();
+    if (!active.file) return chooseFile();
+    if (cfg.planner && question) return offerPlanner(question);
+    const plan = interpret(
+      question,
+      active.file.columns,
+      active.runs.at(-1)?.plan,
+    );
+    if (!plan) return builder(active.runs.at(-1)?.plan, question);
+    try {
+      request(plan, question);
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $("#question").onkeydown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      $("#ask").requestSubmit();
+    }
+  };
+  $("#question").oninput = (e) =>
+    (e.target.rows = Math.min(4, e.target.value.split("\n").length));
+  matchMedia("(max-width:649px)").addEventListener("change", () =>
+    render(false),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && innerWidth <= 820) sidebar(false);
+  });
+  try {
+    await example();
+  } catch (e) {
+    create(null);
+    notify(e.message);
+  }
+}
+</script>
+  </head>
+  <body>
+    <div id="shell">
+      <aside id="side">
+        <div class="brand">
+          <img src="data:image/svg+xml;base64,PHN2ZyAgY2xhc3M9ImhhbG8tbWFyayIgdmlld0JveD0iMCAwIDY0IDY0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyOCIgcnk9IjE2IiBzdHJva2U9IiMyMDVlNTgiIHN0cm9rZS1kYXNoYXJyYXk9Ijk2IDQyIiBzdHJva2Utd2lkdGg9IjQuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDMyIDMyKSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSIxNiIgc3Ryb2tlPSIjMjA1ZTU4IiBzdHJva2UtZGFzaGFycmF5PSI5NiA0MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9Ii0zMCIgc3Ryb2tlLXdpZHRoPSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDM4IDMyIDMyKSI+PC9lbGxpcHNlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjgiIHN0cm9rZT0iIzIwNWU1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIGZpbGw9IiMyMDVlNTgiIHI9IjIuNSIgc3Ryb2tlPSJub25lIj48L2NpcmNsZT48L2c+PC9zdmc+Cg==" alt="" />HALO<button
+            class="icon"
+            data-action="menu"
+            aria-label="Hide sidebar"
+            data-icon="panel"
+          ></button>
+        </div>
+        <button id="new" data-action="new" data-icon="plus">
+          New analysis
+        </button>
+        <div class="side-title">Conversations</div>
+        <nav id="history" aria-label="Conversations"></nav>
+        <div class="datasets">
+          <div class="side-title">Local datasets</div>
+          <div id="files"></div>
+          <button data-action="import" data-icon="upload">Add dataset</button>
+        </div>
+        <div class="bottom">
+          <button data-action="help" data-icon="book">Quick guide</button>
+          <button data-action="settings" class="account">
+            <span class="avatar" data-icon="user"></span
+            ><span>Personal workspace<small id="mode"></small></span
+            ><span data-icon="gear"></span>
+          </button>
+        </div>
+      </aside>
+      <button id="shade" data-action="menu" aria-label="Close sidebar"></button>
+      <main>
+        <header>
+          <button
+            class="icon"
+            id="open"
+            data-action="menu"
+            data-icon="panel"
+            aria-label="Show sidebar"
+          ></button
+          ><img id="mini" alt="HALO" src="data:image/svg+xml;base64,PHN2ZyAgY2xhc3M9ImhhbG8tbWFyayIgdmlld0JveD0iMCAwIDY0IDY0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyOCIgcnk9IjE2IiBzdHJva2U9IiMyMDVlNTgiIHN0cm9rZS1kYXNoYXJyYXk9Ijk2IDQyIiBzdHJva2Utd2lkdGg9IjQuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDMyIDMyKSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSIxNiIgc3Ryb2tlPSIjMjA1ZTU4IiBzdHJva2UtZGFzaGFycmF5PSI5NiA0MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9Ii0zMCIgc3Ryb2tlLXdpZHRoPSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDM4IDMyIDMyKSI+PC9lbGxpcHNlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjgiIHN0cm9rZT0iIzIwNWU1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIGZpbGw9IiMyMDVlNTgiIHI9IjIuNSIgc3Ryb2tlPSJub25lIj48L2NpcmNsZT48L2c+PC9zdmc+Cg==" />
+          <button id="title" data-action="manage"></button>
+          <div class="right">
+            <button data-action="audit" id="privacy" data-icon="shield">
+              Privacy log</button
+            ><button
+              data-action="export"
+              aria-label="Export report"
+              title="Export report"
+              class="icon"
+              data-icon="download"
+            ></button>
+          </div>
+        </header>
+        <div id="scroll">
+          <section id="feed" aria-label="Research conversation"></section>
+        </div>
+        <div class="dock">
+          <div class="composer">
+            <form id="ask">
+              <textarea
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                maxlength="1200"
+                id="question"
+                rows="1"
+                aria-label="Research question"
+                placeholder="Ask about your data…"
+              ></textarea>
+              <div class="tools">
+                <button
+                  class="icon"
+                  type="button"
+                  data-action="import"
+                  title="Add dataset"
+                  aria-label="Add dataset"
+                  data-icon="plus"
+                ></button
+                ><button
+                  type="button"
+                  id="dataset"
+                  data-action="data"
+                  data-icon="file"
+                ></button>
+                <button
+                  type="button"
+                  id="build"
+                  data-action="build"
+                  data-icon="sliders"
+                >
+                  Analysis
+                </button>
+                <button
+                  class="icon"
+                  id="submit"
+                  aria-label="Send question"
+                  data-icon="up"
+                ></button>
+              </div>
+            </form>
+            <div class="foot" id="foot"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <input
+      type="file"
+      id="upload"
+      accept=".csv,.tsv,text/csv,text/tab-separated-values"
+      hidden
+    />
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="dhead">
+        <h2 id="dialog-title"></h2>
+        <button
+          data-action="close"
+          class="icon"
+          data-icon="close"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Enable JavaScript to run HALO locally.</noscript>
+  </body>
+</html>
