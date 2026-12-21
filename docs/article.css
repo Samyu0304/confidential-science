@@ -277,8 +277,8 @@ body#top {background:white;color:var(--ink);font:18px/1.56 var(--serif)}
 #top .hero .partners {display:flex;justify-content:center;align-items:center;gap:30px;width:fit-content;max-width:100%;margin:0 auto;padding:6px 0}
 #top .partners img {display:block;width:auto;height:auto;max-height:none;max-width:none}
 #top .partners img:nth-child(1){width:37px}
-#top .partners img:nth-child(2){width:142px}
-#top .partners img:nth-child(3){width:108px}
+#top .partners img:nth-child(2){width:156px}
+#top .partners img:nth-child(3){width:114px}
 #top .hero .aff-link {font-size:12px;margin-top:9px;text-underline-offset:3px}
 #top #affiliations .institutions {grid-template-columns:1fr 1fr;gap:14px 32px}
 #top #affiliations .institution {text-align:left;align-items:start}
