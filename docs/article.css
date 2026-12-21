@@ -277,19 +277,17 @@ body#top {background:white;color:var(--ink);font:18px/1.56 var(--serif)}
 #top .hero .partners {display:flex;justify-content:center;align-items:center;gap:30px;width:fit-content;max-width:100%;margin:0 auto;padding:6px 0}
 #top .partners img {display:block;width:auto;height:auto;max-height:none;max-width:none}
 #top .partners img:nth-child(1){width:37px}
-#top .partners img:nth-child(2){width:72px}
-#top .partners img:nth-child(3){width:133px}
-#top .partners img:nth-child(4){width:108px}
+#top .partners img:nth-child(2){width:142px}
+#top .partners img:nth-child(3){width:108px}
 #top .hero .aff-link {font-size:12px;margin-top:9px;text-underline-offset:3px}
 #top #affiliations .institutions {grid-template-columns:1fr 1fr;gap:14px 32px}
 #top #affiliations .institution {text-align:left;align-items:start}
 #top #affiliations .corresp {text-align:left}
 @media(max-width:520px){
- #top .hero .partners {width:100%;gap:5%}
- #top .partners img:nth-child(1){width:9%}
- #top .partners img:nth-child(2){width:18%}
- #top .partners img:nth-child(3){width:32%}
- #top .partners img:nth-child(4){width:26%}
+ #top .hero .partners {width:100%;gap:7%}
+ #top .partners img:nth-child(1){width:11%}
+ #top .partners img:nth-child(2){width:40%}
+ #top .partners img:nth-child(3){width:30%}
  #top #affiliations .institutions {grid-template-columns:1fr}
 }
 #top .agent-name {white-space:nowrap;font:500 .96em var(--sans)}
