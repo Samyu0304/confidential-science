@@ -277,7 +277,7 @@ body#top {background:white;color:var(--ink);font:18px/1.56 var(--serif)}
 #top .hero .partners {display:flex;justify-content:center;align-items:center;gap:30px;width:fit-content;max-width:100%;margin:0 auto;padding:6px 0}
 #top .partners .partner-item {display:inline-flex;align-items:center;gap:5px}
 #top .partners .partner-item sup {font:500 11px/1 var(--sans);color:#787c79;align-self:flex-start;margin-top:-2px}
-#top .partners .partner-item:nth-child(3) sup {margin-top:4px}
+#top .partners .partner-item:nth-child(3) sup {margin-top:4px;margin-right:-8px}
 #top .partners img {display:block;width:auto;height:auto;max-height:none;max-width:none}
 #top .partners img[alt="University of Oxford"]{width:37px}
 #top .partners img[alt="Stanford University"]{width:156px}
