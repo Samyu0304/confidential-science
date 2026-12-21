@@ -275,19 +275,23 @@ body#top {background:white;color:var(--ink);font:18px/1.56 var(--serif)}
 
 #top .hero .byline {margin-bottom:19px}
 #top .hero .partners {display:flex;justify-content:center;align-items:center;gap:30px;width:fit-content;max-width:100%;margin:0 auto;padding:6px 0}
+#top .partners .partner-item {display:inline-flex;align-items:center;gap:5px}
+#top .partners .partner-item sup {font:500 11px/1 var(--sans);color:#787c79;align-self:flex-start;margin-top:-2px}
+#top .partners .partner-item:nth-child(3) sup {margin-top:4px}
 #top .partners img {display:block;width:auto;height:auto;max-height:none;max-width:none}
-#top .partners img:nth-child(1){width:37px}
-#top .partners img:nth-child(2){width:156px}
-#top .partners img:nth-child(3){width:114px}
+#top .partners img[alt="University of Oxford"]{width:37px}
+#top .partners img[alt="Stanford University"]{width:156px}
+#top .partners img[alt="Sakana AI"]{width:114px}
+#top .hero .hero-corresp {margin:8px 0 0;font:12px/1.4 var(--sans);color:#7a7d78}
 #top .hero .aff-link {font-size:12px;margin-top:9px;text-underline-offset:3px}
 #top #affiliations .institutions {grid-template-columns:1fr 1fr;gap:14px 32px}
 #top #affiliations .institution {text-align:left;align-items:start}
 #top #affiliations .corresp {text-align:left}
 @media(max-width:520px){
- #top .hero .partners {width:100%;gap:7%}
- #top .partners img:nth-child(1){width:11%}
- #top .partners img:nth-child(2){width:40%}
- #top .partners img:nth-child(3){width:30%}
+ #top .hero .partners {width:100%;gap:18px;flex-wrap:wrap}
+ #top .partners img[alt="University of Oxford"]{width:32px}
+ #top .partners img[alt="Stanford University"]{width:130px}
+ #top .partners img[alt="Sakana AI"]{width:96px}
  #top #affiliations .institutions {grid-template-columns:1fr}
 }
 #top .agent-name {white-space:nowrap;font:500 .96em var(--sans)}
