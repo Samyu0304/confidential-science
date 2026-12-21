@@ -93,7 +93,7 @@ Improvements to analysis methods, privacy controls, accessibility and reproducib
 ```bibtex
 @article{yu2026scientific,
   title   = {The confidentiality of scientific discovery in the age of AI},
-  author  = {Yu, Junchi and Hong, Guanzhe and Wu, Sean and Chen, Yupeng and Chen, Yongqiang and Lin, Kevin Qinghong and Zhou, Hongjian and Qu, Sisi and Zhang, Ping and Zou, James and Knight, Julian and Torr, Philip},
+  author  = {Yu, Junchi and Hong, Guanzhe and Wu, Sean and Chen, Yupeng and Chen, Yongqiang and Lin, Kevin Qinghong and Zhou, Hongjian and Qu, Sisi and Zhang, Ping and Zou, James and Knight, Julian C. and Torr, Philip},
   year    = {2026},
   note    = {Research Release}
 }
