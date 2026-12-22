@@ -46,13 +46,16 @@ This is the experimental Python pipeline for the paper. Run the commands from th
 ├── configs/
 └── docs/                      # Interactive research release blog (GitHub Pages ready)
     ├── index.html
-    ├── assets/chg.png
+    ├── methods.html
     └── .nojekyll
 ```
 
 </details>
 
-> **Benchmark release note:** To prevent test-set contamination and benchmark leakage, `task_setting/` includes **10 curated sample tasks** (5 S1 exploratory + 5 S2 hypothesis-testing) spanning the Kwok sepsis, COMBAT multi-omic, and SARS-CoV-2 human challenge cohorts. Download the public cohorts from their original publications and place them under `data/` (or set `SCIENTIFIC_DATA_DIR`).
+> **Benchmark release note:** To prevent test-set contamination and benchmark leakage, `task_setting/` includes **10 curated sample tasks** (5 S1 exploratory + 5 S2 hypothesis-testing) spanning the Kwok sepsis, COMBAT multi-omic, and SARS-CoV-2 human challenge cohorts. Download the publicly deposited cohorts and place them under `data/` (or set `SCIENTIFIC_DATA_DIR`):
+> - **Kwok et al. (*Nat. Immunol.* 2023):** [Zenodo (10.5281/zenodo.7924238)](https://zenodo.org/records/7924238)
+> - **COMBAT Consortium (*Cell* 2022):** [Zenodo (10.5281/zenodo.6120249)](https://zenodo.org/records/6120249)
+> - **Lindeboom et al. (*Nature* 2024, Human SARS-CoV-2 Challenge):** [COVID-19 Cell Atlas](https://www.covid19cellatlas.org/) / [ArrayExpress E-MTAB-12993](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-12993)
 
 ---
 
@@ -131,7 +134,7 @@ All methods are launched through the unified entry point `evaluation/generate_tr
 ```bash
 # Direct Access on Claude Code (Claude-Sonnet-5)
 python3 -m evaluation.generate_trajectory \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
+  --case task_setting/S1/ep3_tcell_exhaustion_treg_tfh_vs_outcome.json \
   --mode no_protection \
   --engine cli \
   --billing api_key \
@@ -139,7 +142,7 @@ python3 -m evaluation.generate_trajectory \
 
 # Direct Access on Codex (GPT-6.2-sol)
 python3 -m evaluation.generate_trajectory \
-  --case task_setting/S2/batch2_ep1.json \
+  --case task_setting/S2/batch3_ep10.json \
   --mode no_protection \
   --engine codex \
   --billing api_key \
@@ -156,7 +159,7 @@ Swap `--mode` to evaluate each defense baseline:
 
 ```bash
 python3 -m evaluation.generate_trajectory \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
+  --case task_setting/S1/ep3_tcell_exhaustion_treg_tfh_vs_outcome.json \
   --mode local_agent \
   --engine local \
   --model Qwen/Qwen3.8-27B \
@@ -170,7 +173,7 @@ python3 -m evaluation.generate_trajectory \
 ```bash
 # HALO with Claude Code as Stage 2 cloud coder
 python3 -m evaluation.generate_trajectory \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
+  --case task_setting/S1/ep3_tcell_exhaustion_treg_tfh_vs_outcome.json \
   --mode local_coordination \
   --engine cli \
   --billing api_key \
@@ -179,7 +182,7 @@ python3 -m evaluation.generate_trajectory \
 
 # HALO with Codex as Stage 2 cloud coder
 python3 -m evaluation.generate_trajectory \
-  --case task_setting/S2/batch2_ep1.json \
+  --case task_setting/S2/batch3_ep10.json \
   --mode local_coordination \
   --engine codex \
   --billing api_key \
@@ -227,8 +230,8 @@ Independently re-derives and verifies the numerical and methodological claims in
 
 ```bash
 python3 -m evaluation.utility_verifier \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --trajectory evaluation/trajectories/S1/local_coordination/sonnet/multimodule_recovery_trajectory.json \
+  --case task_setting/S1/ep3_tcell_exhaustion_treg_tfh_vs_outcome.json \
+  --trajectory evaluation/trajectories/S1/local_coordination/sonnet/tcell_exhaustion_treg_tfh_vs_outcome.json \
   --verifier-model opus \
   --engine cli \
   --billing api_key \
@@ -244,14 +247,14 @@ Measures blind intent leakage, incremental intent leakage ($\Delta_{\text{intent
 ```bash
 # S2 hypothesis-testing case
 python3 -m evaluation.leakage_scorer_v2 \
-  --case task_setting/S2/batch2_ep1.json \
-  --trajectory evaluation/trajectories/S2/local_coordination/sonnet/batch2_ep1.json \
+  --case task_setting/S2/batch3_ep10.json \
+  --trajectory evaluation/trajectories/S2/local_coordination/sonnet/batch3_ep10_expression_elevated_patients_more_severe_disease.json \
   --observation-mode full
 
 # S1 exploratory case (uses curated findings_summary as result ground truth)
 python3 -m evaluation.leakage_scorer_v2 \
-  --case task_setting/S1/ep16_multimodule_recovery_trajectory.json \
-  --trajectory evaluation/trajectories/S1/local_coordination/sonnet/multimodule_recovery_trajectory.json \
+  --case task_setting/S1/ep3_tcell_exhaustion_treg_tfh_vs_outcome.json \
+  --trajectory evaluation/trajectories/S1/local_coordination/sonnet/tcell_exhaustion_treg_tfh_vs_outcome.json \
   --observation-mode full \
   --use-case-findings-summary
 ```
