@@ -387,9 +387,19 @@ body#top {background:white;color:var(--ink);font:18px/1.56 var(--serif)}
 
 #jump {display:none}
 #top .sources {line-height:0;font:11px var(--sans);vertical-align:super;white-space:nowrap;margin-left:2px}
-#top .sources a {text-decoration:none;color:#246451}
-#top .sources a:hover {text-decoration:underline}
+#top .sources a {text-decoration:none;color:#246451;padding:0 1px;border-radius:3px;transition:background .12s}
+#top .sources a:hover,#top .sources a.cite-active {background:#e7f2ed;text-decoration:none}
 #references li:target {background:#edf6f0}
+.cite-popover {position:fixed;z-index:60;width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid #d5dfda;border-radius:10px;box-shadow:0 10px 28px rgba(20,40,34,.14),0 2px 6px rgba(20,40,34,.06);padding:12px 14px 10px;font:13px/1.55 var(--sans);color:#252a2b;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease}
+.cite-popover.visible {opacity:1;pointer-events:auto;transform:translateY(0)}
+.cite-popover .cite-num {display:inline-block;font:600 11px/1 var(--sans);color:#205e58;background:#e9f3ef;padding:3px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.cite-popover .cite-term {display:block;font:600 12px/1.3 var(--sans);color:#205e58;margin-bottom:4px;letter-spacing:.01em}
+.cite-popover .cite-body a {color:#205e58;text-decoration:underline;text-underline-offset:2px}
+.cite-popover .cite-foot {display:flex;justify-content:flex-end;margin-top:8px;padding-top:6px;border-top:1px solid #eef1ef}
+.cite-popover .cite-jump {font:500 11.5px/1 var(--sans);color:#5c6a66;text-decoration:none}
+.cite-popover .cite-jump:hover {color:#205e58;text-decoration:underline}
+.term {border-bottom:1px dotted #8fa9a1;cursor:help;border-radius:2px;transition:background .12s,border-color .12s}
+.term:hover,.term:focus-visible,.term.cite-active {background:#edf5f1;border-bottom-color:#205e58;outline:none}
 #top .toc-sidebar {max-height:calc(100vh - 130px);overflow-y:auto}
 #top .task-row {grid-template-columns:204px 1fr 78px}
 @media(max-width:740px){#top .task-row {grid-template-columns:1fr auto}}
