@@ -278,70 +278,7 @@ def load_sparse_csr(data: np.ndarray, indices: np.ndarray, indptr: np.ndarray,
 6. `diagnostics`: normal sample → low bimodality coefficient; mixture of two Gaussians → high.
 7. Edge cases: panel with all features missing → warning + column of NaNs then dropped; outcome with a single level → raise ValueError; sparse X with a row of all zeros → score = 0, no crash.
 
-Use `pytest` with `scipy`, `numpy`, `pandas`, and `statsmodels` (for ordinal GLM). No other dependencies.
----
-## API Usage Summary
-
-**Module:** `sigrel.py` (place next to your script / on `PYTHONPATH`)
-
-**Entry points:**
-
-```python
-load_sparse_csr(data: np.ndarray, indices: np.ndarray, indptr: np.ndarray,
-                 n_rows: int, n_cols: int) -&gt; scipy.sparse.csr_matrix
-
-score_panels(X: scipy.sparse.csr_matrix | np.ndarray,
-             col_names: list[str],
-             panels: dict[str, list[str]]) -&gt; pd.DataFrame
-    # X: (n_obs, n_feat) rows=observations, cols=features (sparse or dense, any numeric dtype)
-    # returns: (n_obs, n_panels) DataFrame; panels with 0 resolved features are
-    #          dropped (UserWarning emitted); missing individual features are skipped (UserWarning)
-
-aggregate_to_subject(scores: pd.DataFrame, subject_id: np.ndarray) -&gt; pd.DataFrame
-    # returns: (n_subjects, 3*n_panels) indexed by subject_id, columns
-    #          &quot;&lt;panel&gt;_mean&quot;, &quot;&lt;panel&gt;_median&quot;, &quot;&lt;panel&gt;_mad&quot;
-
-test_association(score: np.ndarray, outcome: np.ndarray,
-                  covariates: dict[str, np.ndarray] | None = None,
-                  method: str = &quot;permutation&quot; | &quot;glm&quot;,
-                  n_perm: int = 10_000, seed: int | None = None,
-                  strata: np.ndarray | None = None) -&gt; dict
-    # score: 1-D continuous; outcome: 1-D categorical/ordinal (&gt;=2 levels, else ValueError)
-    # covariates values: string/bool arrays -&gt; dummy-encoded; numeric arrays -&gt; continuous
-    # returns: {&quot;p_raw&quot;,&quot;effect_size&quot;,&quot;ci_low&quot;,&quot;ci_high&quot;,&quot;n_obs&quot;,&quot;n_groups&quot;}
-    #   (&quot;permutation&quot; -&gt; effect_size = partial Spearman rho; &quot;glm&quot; -&gt; effect_size = odds ratio)
-
-screen_many(scores_df: pd.DataFrame, outcomes: dict[str, np.ndarray],
-            covariates: dict[str, np.ndarray] | None = None,
-            method: str = &quot;permutation&quot;, n_perm: int = 10_000,
-            correction: str = &quot;fdr_bh&quot; | &quot;fdr_by&quot; | &quot;bonferroni&quot; | &quot;none&quot;,
-            alpha: float = 0.05) -&gt; pd.DataFrame
-    # returns columns: panel, outcome, p_raw, p_adj, effect_size, ci_low, ci_high, significant
-
-diagnostics(score: np.ndarray) -&gt; dict
-    # returns: {&quot;mean&quot;,&quot;sd&quot;,&quot;skewness&quot;,&quot;kurtosis&quot;,&quot;jo_hinkley_p&quot;,
-    #           &quot;bimodality_gap&quot;,&quot;q1&quot;,&quot;median&quot;,&quot;q3&quot;,&quot;iqr&quot;,&quot;frac_zero&quot;}
-```
-
-**Minimal example:**
-
-```python
-import numpy as np, sigrel
-
-X = np.random.default_rng(0).poisson(2, size=(100, 20)).astype(float)
-cols = [f&quot;g{i}&quot; for i in range(20)]
-panels = {&quot;panelA&quot;: [&quot;g0&quot;, &quot;g1&quot;, &quot;g2&quot;], &quot;panelB&quot;: [&quot;g10&quot;, &quot;g11&quot;]}
-scores = sigrel.score_panels(X, cols, panels)
-
-outcome = np.random.default_rng(0).choice([0, 1], size=100)
-res = sigrel.test_association(scores[&quot;panelA&quot;].values, outcome,
-                               covariates={&quot;batch&quot;: np.random.default_rng(1).choice([&quot;b1&quot;,&quot;b2&quot;], 100)})
-print(res[&quot;p_raw&quot;], res[&quot;effect_size&quot;])
-```
-
-Note: `diagnostics[&quot;bimodality_gap&quot;]` uses Sarle&#x27;s bimodality coefficient (bounded ~0–1, uniform-distribution cutoff ≈ 0.555), matching the spec&#x27;s &quot;Bimodality Coefficient&quot; description while staying numerically well-behaved.
-
-[Files written by Stage 2 cloud coder:]</pre>
+Use `pytest` with `scipy`, `numpy`, `pandas`, and `statsmodels` (for ordinal GLM). No other dependencies.</pre>
       </div>
     </div>
     <div class="tc-diff">
