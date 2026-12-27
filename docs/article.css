@@ -422,3 +422,39 @@ body#top {background:white;color:var(--ink);font:18px/1.56 var(--serif)}
  #top #contents.expanded {top:54px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Privacy rubric card in main benchmark section */
+#top .rubric-card {margin:28px auto 34px;padding:0;border:0;font:14px/1.5 var(--sans);color:#252a2b}
+.rubric-cols {display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+.rubric-col {border-top:1.5px solid #205e58;padding-top:14px}
+.rubric-col:last-child {border-top-color:#355678}
+.rubric-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.rubric-head h3 {margin:0;font:600 16px/1.3 var(--sans);color:#1d2624;letter-spacing:-.01em}
+.rubric-scale {font:400 12.5px/1 var(--sans);color:#65706d;white-space:nowrap}
+.rubric-formula {margin:0 0 14px;padding:10px 12px;background:#f7f8f6;border:1px solid #e8ece9;border-radius:6px;font:15px/1.35 Georgia,"Times New Roman",serif;color:#1f2b29;text-align:center;letter-spacing:.01em;white-space:nowrap;overflow-x:auto}
+.rubric-formula var {font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.rubric-formula sub,.rubric-formula sup {font-size:.72em;line-height:0;font-style:normal}
+.rubric-formula .sum-wrap {display:inline-flex;align-items:center;gap:2px}
+.rubric-formula .sum-sym {font-size:1.18em;font-style:normal;line-height:1}
+.rubric-formula .sum-lim {display:inline-flex;flex-direction:column;font-size:.66em;line-height:1.05;text-align:left;margin-right:2px}
+.rubric-formula .math-frac {display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.92em;line-height:1.15}
+.rubric-formula .math-frac>span:first-child {padding:0 4px 2px;border-bottom:1px solid #354542}
+.rubric-formula .math-frac>span:last-child {padding:2px 4px 0}
+.rubric-formula .math-sep {display:inline-block;width:12px}
+.rubric-list {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rubric-list li {padding-bottom:9px;border-bottom:1px solid #ecefec}
+.rubric-list li:last-child {padding-bottom:0;border-bottom:0}
+.rubric-dim {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.rubric-dim strong {font:600 13.5px/1.35 var(--sans);color:#1f2726}
+.rubric-tag {font:600 10px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#e6f2ee;color:#1b5b50}
+.rubric-tag.method {background:#e9eef6;color:#2d4f78}
+.rubric-tag.result {background:#f6ebe6;color:#8e4226}
+.rubric-list p {margin:0;font:13px/1.48 var(--sans)!important;color:#525b58!important}
+@media(max-width:740px){.rubric-cols {grid-template-columns:1fr;gap:24px}}
+
+/* Limitations & Next steps two-column block in Discussion */
+#top .discussion-grid {display:grid;grid-template-columns:1fr 1fr;gap:24px 34px;margin:28px auto 30px;padding-top:18px;border-top:1px solid #cfd6d3;font:15.5px/1.55 var(--sans)}
+.discussion-col h3 {margin:0 0 12px;font:600 17px/1.3 var(--sans);color:#1d2624;letter-spacing:-.015em}
+.discussion-col ul {margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:10px;color:#353d3b}
+.discussion-col li strong {color:#1d2624;font-weight:600}
+@media(max-width:740px){#top .discussion-grid {grid-template-columns:1fr;gap:22px}}
