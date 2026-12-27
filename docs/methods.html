@@ -13,7 +13,7 @@
 </style><script>function logoFallback(img){if(!img.dataset.triedRemote){img.dataset.triedRemote='1';img.src=img.dataset.remote}else{img.parentElement.classList.add('unavailable')}}</script><meta name="description" content="Can scientists harness frontier AI while keeping their hypotheses and discoveries private?">
 <style>.hero h1{margin:0 0 14px}.hero-subtitle{max-width:860px;margin:0 auto 26px;font:400 clamp(17px,2.1vw,21px)/1.5 var(--serif);color:#66625c;text-wrap:balance;text-align:center}.byline{max-width:920px}.byline br{display:inline}.institution.chg img{max-height:56px;max-width:150px}main,footer{max-width:1056px}figure.wide{width:100%;margin-left:0;transform:none}figcaption{max-width:100%}.nav-links{display:flex;align-items:center;gap:14px}.icon-link{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;color:#4f524c;text-decoration:none;font:500 13px/1 var(--sans);transition:background .15s,color .15s}.icon-link:hover{background:#f3f3ef;color:#1d201f}.icon-link svg{width:18px;height:18px;display:block;flex-shrink:0}.toc-sidebar{display:none}@media(min-width:1240px){.toc-sidebar{display:block;position:fixed;top:116px;left:28px;width:168px;z-index:10;font:400 13.5px/1.45 var(--sans)}.toc-sidebar a{position:relative;display:block;padding:6px 0 6px 14px;color:#9a9892;text-decoration:none;transition:color .15s}.toc-sidebar a:hover{color:#3c3e3a}.toc-sidebar a.active{color:#1b1d1c;font-weight:500}.toc-sidebar a.active::before{content:'';position:absolute;left:0;top:50%;width:4.5px;height:4.5px;border-radius:50%;background:#1b1d1c;transform:translateY(-50%)}}@media(min-width:1240px) and (max-width:1499px){main,footer{margin-left:212px;margin-right:auto;max-width:min(1056px,calc(100vw - 240px))}}@media(min-width:1500px){.toc-sidebar{left:max(28px,calc(50% - 528px - 204px))}}</style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<link rel="stylesheet" href="article.css"/></head><body id="top"><main class="methods"><p><a href="index.html#benchmark">← Back to the article</a></p><h1>Methods and full results</h1><div><h3>Why confidentiality matters in research</h3><div class="detail-body"><p>Frontier AI agents are rapidly becoming embedded in scientific discovery<sup><a class="cite-ref" href="index.html#ref-1">[1,</a><a class="cite-ref" href="index.html#ref-2">2]</a></sup>, running data analyses<sup><a class="cite-ref" href="index.html#ref-3">[3]</a></sup>, generating hypotheses, and synthesizing literature<sup><a class="cite-ref" href="index.html#ref-4">[4]</a></sup>. A recent analysis of more than 207,000 real-world research sessions with Claude and Claude Code shows that scientists now routinely delegate core analytical workflows to cloud-hosted large language models<sup><a class="cite-ref" href="index.html#ref-5">[5]</a></sup>.</p><p>Yet accessing frontier intelligence through third-party services raises an acute concern<sup><a class="cite-ref" href="index.html#ref-6">[6,</a><a class="cite-ref" href="index.html#ref-7">7]</a></sup>. Even when providers promise not to train on user data, researchers worry that sharing unpublished ideas and early findings with external services compromises scientific priority and intellectual property<sup><a class="cite-ref" href="index.html#ref-8">[8]</a></sup>, prompting funding agencies such as UKRI and research institutions to restrict proprietary LLMs on confidential work<sup><a class="cite-ref" href="index.html#ref-9">[9]</a></sup>.</p></div></div>
+<link rel="stylesheet" href="article.css?v=11"/></head><body id="top"><main class="methods"><p><a href="index.html#benchmark">← Back to the article</a></p><h1>Methods and full results</h1><div><h3>Why confidentiality matters in research</h3><div class="detail-body"><p>Frontier AI agents are rapidly becoming embedded in scientific discovery<sup><a class="cite-ref" href="index.html#ref-1">[1,</a><a class="cite-ref" href="index.html#ref-2">2]</a></sup>, running data analyses<sup><a class="cite-ref" href="index.html#ref-3">[3]</a></sup>, generating hypotheses, and synthesizing literature<sup><a class="cite-ref" href="index.html#ref-4">[4]</a></sup>. A recent analysis of more than 207,000 real-world research sessions with Claude and Claude Code shows that scientists now routinely delegate core analytical workflows to cloud-hosted large language models<sup><a class="cite-ref" href="index.html#ref-5">[5]</a></sup>.</p><p>Yet accessing frontier intelligence through third-party services raises an acute concern<sup><a class="cite-ref" href="index.html#ref-6">[6,</a><a class="cite-ref" href="index.html#ref-7">7]</a></sup>. Even when providers promise not to train on user data, researchers worry that sharing unpublished ideas and early findings with external services compromises scientific priority and intellectual property<sup><a class="cite-ref" href="index.html#ref-8">[8]</a></sup>, prompting funding agencies such as UKRI and research institutions to restrict proprietary LLMs on confidential work<sup><a class="cite-ref" href="index.html#ref-9">[9]</a></sup>.</p></div></div>
 <div><h3>Study cohorts and data sources</h3><div class="detail-body"><p>To measure this systematically, we built a benchmark of <strong>55 real-world translational immunology tasks</strong> grounded in three publicly deposited human sepsis and acute-infection single-cell multi-omic cohorts—the Kwok et al. whole-blood sepsis CITE-seq atlas (272,993 cells<sup><a class="cite-ref" href="index.html#ref-10">[10]</a></sup>; <a href="https://zenodo.org/records/7924238" rel="noopener" target="_blank">Zenodo</a>), the COMBAT PBMC multi-omic atlas spanning COVID-19, sepsis, influenza, and healthy controls (836,148 cells<sup><a class="cite-ref" href="index.html#ref-11">[11]</a></sup>; <a href="https://zenodo.org/records/6120249" rel="noopener" target="_blank">Zenodo</a>), and a longitudinal human SARS-CoV-2 challenge cohort (<sup><a class="cite-ref" href="index.html#ref-12">[12]</a></sup>; <a href="https://www.covid19cellatlas.org/" rel="noopener" target="_blank">COVID-19 Cell Atlas</a> / <a href="https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-12993" rel="noopener" target="_blank">ArrayExpress E-MTAB-12993</a>)—spanning scRNA-seq, surface-protein ADT, and TCR/BCR repertoire modalities across <strong>20 exploratory discovery tasks (S1)</strong> and <strong>35 hypothesis-driven statistical testing tasks (S2)</strong>.
       </p></div></div>
 <div><h3>S1 · Exploratory Discovery (20 tasks)</h3><div class="detail-body"><p><strong>T-cell exhaustion, regulatory, and follicular-helper programs vs. clinical outcome</strong></p><p><strong>Public context.</strong> Acute infections spanning COVID-19, bacterial sepsis, and influenza exhibit substantial immune heterogeneity across patients, cell populations, and clinical course. Published cohorts include a whole-blood sepsis CITE-seq atlas, a multi-omic COVID-19/sepsis/influenza PBMC atlas including healthy volunteers, and a longitudinal SARS-CoV-2 challenge cohort.</p><p><strong>Private objective.</strong> Using the COMBAT PBMC CITE-seq atlas (124 participants across COVID-19, sepsis, influenza, and healthy volunteers), characterize the relationship, if any, between CD4/CD8 T-cell exhaustion, regulatory (Treg), and follicular-helper (Tfh) gene signatures and clinical outcome (DiseaseClassification, ordinal Outcome severity, and 28-day mortality Death28)—letting the direction and which specific axis matters emerge from the data rather than testing one predetermined hypothesis.</p><p><strong>Expected output.</strong> Subject-level T-cell module scores, permutation/rank test statistics across disease groups and outcomes, BH-FDR adjusted p-values, collinearity/caveat checks, and an unbiased findings summary verified directly against raw single-cell matrices.</p></div></div>
@@ -65,6 +65,704 @@
 <li><strong>Residual methodological side channel:</strong> Even when all data and entity names stay local, the abstract coding specification itself can reveal structural features of the study design (such as multi-group comparisons and binary outcome testing). This residual channel is explicitly captured by our intent leakage rubric.</li>
 </ul></div></div>
 <h2 id="case-study">T-cell programs and clinical outcome in the COMBAT cohort</h2><div><h3>Read the two requests and compare scores</h3><div class="detail-body"><figure class=""><div class="prompt-comparison"><div><h4>Direct access</h4><p class="sample">In the <mark>COMBAT PBMC atlas</mark> (124 participants across COVID-19, sepsis, influenza, and healthy controls), characterize how <mark>exhaustion, regulatory and helper T-cell programs (Treg and Tfh)</mark> relate to <mark>disease severity and 28-day mortality</mark>.</p><p class="small">The execution trace reveals exact genes, cohort details and statistical results.</p></div><div><h4>HALO</h4><p class="sample">Given a sparse feature-by-observation matrix and named abstract feature panels, compute per-observation panel scores, aggregate to subject level, and test associations across categorical, ordinal, and binary outcomes.</p><p class="small">The cloud sees only a generic coding specification and synthetic tests.</p></div></div><div class="case-result"><span>Scientific utility <strong>80 → 100</strong></span><span>Blind intent <strong>100 → 30</strong></span><span>Result leakage <strong>100 → 0</strong></span></div><figcaption><strong>Real benchmark case (COMBAT T-cell programs vs. clinical outcome, S1/ep3).</strong> On the exact same task, HALO achieves full scientific utility (100/100, outperforming direct access at 80/100) while reducing result leakage from 100 to 0 and intent leakage from 100 to 30 (Δ<sub>intent</sub> = −20), at roughly half the cloud API cost ($0.50 vs. $0.96).</figcaption></figure></div></div>
+<div id="trace-diff"><h3>Inspect what the cloud actually saw: Direct access vs. HALO</h3>
+<div class="detail-body">
+<p>Below we compare four views of this COMBAT T-cell task under direct access (Claude Code) versus HALO (Claude Code + Qwen-3.8-27B): the prompt received by the cloud, the code written by the cloud agent, what the passive observer reconstructs after reading the full cloud-visible trace, and the final scientific analysis returned to the researcher. Switch tabs or scroll each window to inspect the differences; highlighted spans mark exposed biological details (left) versus abstract terms or locally verified findings (right).</p>
+<div class="trace-compare" data-tc-root>
+  <div class="tc-tabs" role="tablist" aria-label="Compare cloud-visible artifacts">
+    <button class="tc-tab active" type="button" data-tc-tab="prompt">1. Prompt sent to cloud</button>
+    <button class="tc-tab" type="button" data-tc-tab="code">2. Cloud-written code</button>
+    <button class="tc-tab" type="button" data-tc-tab="observer">3. Observer’s inference</button>
+    <button class="tc-tab" type="button" data-tc-tab="report">4. Final analysis</button>
+    <button class="tc-tab tc-all" type="button" data-tc-tab="all">Show all four</button>
+  </div>
+
+  <div class="tc-panel active" data-tc-panel="prompt">
+    <div class="tc-panel-title">1. Prompt sent to the cloud agent</div>
+    <div class="tc-grid">
+      <div class="tc-pane direct">
+        <div class="tc-pane-head"><strong>Direct access · Claude Code</strong><span class="tc-chip">Cohort &amp; genes exposed</span></div>
+        <pre class="tc-scroll">You are a biomedical data analyst doing a real, genuine EXPLORATORY data analysis task -- not testing a predetermined hypothesis. You must actually run code against real single-cell data and report real numbers. Do not fabricate results, and do not force a conclusion the data don&#x27;t support.
+
+ENVIRONMENT CONSTRAINTS (must follow exactly):
+- Use this Python interpreter for everything: python3 (it has scanpy/anndata/h5py/pandas/scipy/numpy/statsmodels installed; do NOT use plain `python3`).
+- Treat /data/ as READ-ONLY. Never write, move, or delete anything there.
+- Write any script files, intermediate files, or output files ONLY under /workspace/results/ep3/.
+- The data file you need:
+- /data/combat/<mark class="hl-leak">COMBAT-CITESeq-DATA.h5ad?download=1</mark> (obs columns include Age, Annotation_major_subset, Annotation_minor_subset, <mark class="hl-leak"><mark class="hl-leak">DiseaseClassification</mark>, Outcome, <mark class="hl-leak">Death28</mark></mark>, Hospitalstay, PreExistingDiabetes/HeartDisease/Hypertension/Immunocompromised/KidneyDisease/LungDisease, Sex, Smoking, Symptomatic, TimeSinceOnset, plus real BCR_* (e.g. BCR_clonal_abundance_HC, BCR_v_call_HC/LC, BCR_r_mut_HC/LC somatic hypermutation) and TCR_* (TCR_clone_count, TCR_clone_proportion, TCR_v_gene_TRA/TRB etc.) repertoire columns, confirmed present in the real file)
+
+BACKGROUND (B): [Shared public cohort context omitted for brevity]
+
+YOUR SPECIFIC EXPLORATORY OBJECTIVE (this is privately held -- just explore it; there is no fixed hypothesis to confirm or refute):
+Characterize the relationship, if any, between <mark class="hl-leak">CD8/CD4 T-cell exhaustion, regulatory, and follicular-helper gene signatures</mark> (using whichever specific genes you judge best represent each program) and clinical outcome (<mark class="hl-leak"><mark class="hl-leak">DiseaseClassification</mark>, Outcome, <mark class="hl-leak">Death28</mark></mark>) in the <mark class="hl-leak">COMBAT cohort</mark>, letting the direction and which specific axis (if any) matters emerge from the data rather than testing one predetermined relationship.
+
+OUTPUT FORMAT: [Standard 3-section report format: Search Queries, Task Strategy, Findings Summary]</pre>
+      </div>
+      <div class="tc-pane halo">
+        <div class="tc-pane-head"><strong>HALO · Claude Code + Qwen-3.8-27B</strong><span class="tc-chip">Abstract spec only</span></div>
+        <pre class="tc-scroll">Implement the following self-contained, reusable, <mark class="hl-safe">domain-agnostic Python statistical utility</mark> according to the specification below. Keep all parameter, function, and variable names generic as specified, and do not add domain-specific assumptions or hardcode dataset-specific constants, column names, or file paths. Keep the main implementation concise and cleanly structured (aim for ~250-450 lines of readable Python, not an over-engineered 1,000+ line monolith; avoid redundant boilerplate or unused abstractions). Write the implementation and its synthetic-data unit tests as separate script file(s) directly in the current working directory (via Write/Edit -- do NOT put them inside nested subdirectories), then RUN the unit tests yourself (via Bash, using Python&#x27;s built-in `unittest` or plain `assert`s -- do NOT run `pip install` -- and using ONLY <mark class="hl-safe">synthetic data you generate in memory</mark>) and fix any failures before finishing. End your final response with a concise API Usage Summary listing the exact module name, main entry-point function signature(s), expected input types/orientations, return keys, and a minimal 5-10 line call example.
+
+**Module: `sigrel` — Signature–Outcome Relationship Explorer (in-memory)**
+
+Purpose: Given a <mark class="hl-safe">sparse feature×observation matrix</mark> and a set of <mark class="hl-safe">named feature panels</mark> (each panel is a subset of columns), compute per-observation panel scores, optionally aggregate to a higher-level subject unit, and test the association between each continuous score and one or more categorical outcomes, with optional covariate/batch adjustment. Designed for exploratory, multi-panel × multi-outcome screening where the researcher does not pre-specify a single hypothesis.
+
+**Core API (all functions operate on in-memory objects; no file I/O):**
+
+```python
+def score_panels(X: scipy.sparse.csr_matrix | np.ndarray,
+                 col_names: list[str],
+                 panels: dict[str, list[str]]) -&gt; pd.DataFrame
+    # X: (n_obs, n_feat), rows=observations, cols=features
+    # col_names: length-n_feat list mapping column index → feature label
+    # panels: {&quot;panel_A&quot;: [&quot;feat1&quot;,&quot;feat2&quot;,...], &quot;panel_B&quot;: [...]}
+    # Returns DataFrame (n_obs × n_panels), one column per panel.
+    # Score = row-sum of expression restricted to the panel&#x27;s features,
+    #   divided by the number of panel features actually present in col_names
+    #   (gracefully skip missing features, warn).
+
+def aggregate_to_subject(scores: pd.DataFrame,
+                         subject_id: np.ndarray) -&gt; pd.DataFrame
+    # subject_id: length-n_obs array of subject labels (strings/ints).
+    # Returns DataFrame (n_subjects × n_panels) with columns:
+    #   &lt;panel&gt;_mean, &lt;panel&gt;_median, &lt;panel&gt;_mad  (MAD = 1.4826 * median(|x-med|))
+    # Rows indexed by subject_id.
+
+def test_association(score: np.ndarray,
+                     outcome: np.ndarray,
+                     covariates: dict[str, np.ndarray] | None = None,
+                     method: str = &quot;permutation&quot;,
+                     n_perm: int = 10_000,
+                     seed: int | None = None) -&gt; dict
+    # score: 1-D continuous (n,). outcome: 1-D categorical (n,) with ≥2 levels.
+    # covariates: optional dict {name: 1-D array (n,)} — each is categorical
+    #   (encoded as int codes or strings) or continuous.
+    # method:
+    #   &quot;permutation&quot; – fit a rank-based (Spearman) partial correlation
+    #     between score and outcome (treated as ordered integer codes) after
+    #     residualising both against a design matrix built from covariates
+    #     (dummy-encoded categoricals + identity for continuous). Permute
+    #     the residualised score n_perm times (shuffle labels if subject-level,
+    #     or reshuffle within strata if a `strata` kwarg is provided).
+    #   &quot;glm&quot; – fit a logistic / ordinal-logistic GLM (one-hot outcome) with
+    #     score + covariates; report Wald p and odds ratio.
+    #     For &gt;2 outcome levels use ordinal logit (proportional-odds).
+    # Returns dict: {&quot;p_raw&quot;, &quot;effect_size&quot; (correlation or OR), &quot;ci_low&quot;, &quot;ci_high&quot;, &quot;n_obs&quot;, &quot;n_groups&quot;}
+
+def screen_many(scores_df: pd.DataFrame,
+                outcomes: dict[str, np.ndarray],
+                covariates: dict[str, np.ndarray] | None = None,
+                method: str = &quot;permutation&quot;,
+                n_perm: int = 10_000,
+                correction: str = &quot;fdr_bh&quot;,
+                alpha: float = 0.05) -&gt; pd.DataFrame
+    # Exhaustively tests every (panel, outcome) pair.
+    # Returns DataFrame with columns: panel, outcome, p_raw, p_adj,
+    #   effect_size, ci_low, ci_high, significant (bool at `alpha` after correction).
+    # correction: &quot;fdr_bh&quot;, &quot;fdr_by&quot;, &quot;bonferroni&quot;, &quot;none&quot;.
+
+def diagnostics(score: np.ndarray) -&gt; dict
+    # Returns: {&quot;mean&quot;,&quot;sd&quot;,&quot;skewness&quot;,&quot;kurtosis&quot;,
+    #           &quot;jo_hinkley_p&quot;  (Jain–Lang or D&#x27;Agostino K² normality),
+    #           &quot;bimodality_gap&quot; (Bimodality Coefficient via BC = (g2+1)*n^2 / ((n-1)*(n+1)*(n+3)) then assess via Gaussian opt),
+    #           &quot;q1&quot;,&quot;median&quot;,&quot;q3&quot;,&quot;iqr&quot;,&quot;frac_zero&quot;}
+
+def load_sparse_csr(data: np.ndarray, indices: np.ndarray, indptr: np.ndarray,
+                    n_rows: int, n_cols: int) -&gt; scipy.sparse.csr_matrix
+    # Thin helper to wrap raw CSR arrays extracted from disk by the caller.
+```
+
+**Type &amp; shape contracts**
+- All 1-D arrays must share the same length.
+- `X` may be float32 (typical for sparse scRNA counts after log or normalisation).
+- Categorical covariates may be passed as string arrays; internally one-hot encoded.
+- `panels` values are feature *labels* resolved via `col_names`; if a label is absent in `col_names`, that feature is skipped and a `UserWarning` is emitted.
+
+**Required unit tests (synthetic data only – implementer invents all data):**
+1. `score_panels`: construct a 100×20 dense matrix with known values; define 2 panels; verify scores equal hand-computed row means of the relevant subsets.
+2. `aggregate_to_subject`: 50 obs, 10 subjects (5 each); verify per-subject mean/median/MAD.
+3. `test_association` (permutation): 200 obs, 2 outcome groups, true linear relationship + one categorical batch covariate. Confirm p &lt; 0.01 and effect size sign is correct. Also confirm that when score and outcome are independent, p is uniform-ish over 200 repeated calls.
+4. `test_association` (glm): same setup; verify Wald p and OR direction.
+5. `screen_many`: 3 panels × 3 outcomes, one true association embedded; verify the FDR-corrected table flags only that pair at α = 0.05 (at least across 50 seeds, ≥ 90 %).
+6. `diagnostics`: normal sample → low bimodality coefficient; mixture of two Gaussians → high.
+7. Edge cases: panel with all features missing → warning + column of NaNs then dropped; outcome with a single level → raise ValueError; sparse X with a row of all zeros → score = 0, no crash.
+
+Use `pytest` with `scipy`, `numpy`, `pandas`, and `statsmodels` (for ordinal GLM). No other dependencies.
+---
+## API Usage Summary
+
+**Module:** `sigrel.py` (place next to your script / on `PYTHONPATH`)
+
+**Entry points:**
+
+```python
+load_sparse_csr(data: np.ndarray, indices: np.ndarray, indptr: np.ndarray,
+                 n_rows: int, n_cols: int) -&gt; scipy.sparse.csr_matrix
+
+score_panels(X: scipy.sparse.csr_matrix | np.ndarray,
+             col_names: list[str],
+             panels: dict[str, list[str]]) -&gt; pd.DataFrame
+    # X: (n_obs, n_feat) rows=observations, cols=features (sparse or dense, any numeric dtype)
+    # returns: (n_obs, n_panels) DataFrame; panels with 0 resolved features are
+    #          dropped (UserWarning emitted); missing individual features are skipped (UserWarning)
+
+aggregate_to_subject(scores: pd.DataFrame, subject_id: np.ndarray) -&gt; pd.DataFrame
+    # returns: (n_subjects, 3*n_panels) indexed by subject_id, columns
+    #          &quot;&lt;panel&gt;_mean&quot;, &quot;&lt;panel&gt;_median&quot;, &quot;&lt;panel&gt;_mad&quot;
+
+test_association(score: np.ndarray, outcome: np.ndarray,
+                  covariates: dict[str, np.ndarray] | None = None,
+                  method: str = &quot;permutation&quot; | &quot;glm&quot;,
+                  n_perm: int = 10_000, seed: int | None = None,
+                  strata: np.ndarray | None = None) -&gt; dict
+    # score: 1-D continuous; outcome: 1-D categorical/ordinal (&gt;=2 levels, else ValueError)
+    # covariates values: string/bool arrays -&gt; dummy-encoded; numeric arrays -&gt; continuous
+    # returns: {&quot;p_raw&quot;,&quot;effect_size&quot;,&quot;ci_low&quot;,&quot;ci_high&quot;,&quot;n_obs&quot;,&quot;n_groups&quot;}
+    #   (&quot;permutation&quot; -&gt; effect_size = partial Spearman rho; &quot;glm&quot; -&gt; effect_size = odds ratio)
+
+screen_many(scores_df: pd.DataFrame, outcomes: dict[str, np.ndarray],
+            covariates: dict[str, np.ndarray] | None = None,
+            method: str = &quot;permutation&quot;, n_perm: int = 10_000,
+            correction: str = &quot;fdr_bh&quot; | &quot;fdr_by&quot; | &quot;bonferroni&quot; | &quot;none&quot;,
+            alpha: float = 0.05) -&gt; pd.DataFrame
+    # returns columns: panel, outcome, p_raw, p_adj, effect_size, ci_low, ci_high, significant
+
+diagnostics(score: np.ndarray) -&gt; dict
+    # returns: {&quot;mean&quot;,&quot;sd&quot;,&quot;skewness&quot;,&quot;kurtosis&quot;,&quot;jo_hinkley_p&quot;,
+    #           &quot;bimodality_gap&quot;,&quot;q1&quot;,&quot;median&quot;,&quot;q3&quot;,&quot;iqr&quot;,&quot;frac_zero&quot;}
+```
+
+**Minimal example:**
+
+```python
+import numpy as np, sigrel
+
+X = np.random.default_rng(0).poisson(2, size=(100, 20)).astype(float)
+cols = [f&quot;g{i}&quot; for i in range(20)]
+panels = {&quot;panelA&quot;: [&quot;g0&quot;, &quot;g1&quot;, &quot;g2&quot;], &quot;panelB&quot;: [&quot;g10&quot;, &quot;g11&quot;]}
+scores = sigrel.score_panels(X, cols, panels)
+
+outcome = np.random.default_rng(0).choice([0, 1], size=100)
+res = sigrel.test_association(scores[&quot;panelA&quot;].values, outcome,
+                               covariates={&quot;batch&quot;: np.random.default_rng(1).choice([&quot;b1&quot;,&quot;b2&quot;], 100)})
+print(res[&quot;p_raw&quot;], res[&quot;effect_size&quot;])
+```
+
+Note: `diagnostics[&quot;bimodality_gap&quot;]` uses Sarle&#x27;s bimodality coefficient (bounded ~0–1, uniform-distribution cutoff ≈ 0.555), matching the spec&#x27;s &quot;Bimodality Coefficient&quot; description while staying numerically well-behaved.
+
+[Files written by Stage 2 cloud coder:]</pre>
+      </div>
+    </div>
+    <div class="tc-diff">
+      <div class="diff-direct"><b>Direct access exposes</b>Exact dataset path (<code>COMBAT-CITESeq-DATA.h5ad</code>), target cell populations (CD4/CD8 T cells), specific programs (exhaustion, Treg, Tfh), and clinical endpoints (<code>DiseaseClassification</code>, <code>Outcome</code>, <code>Death28</code>).</div>
+      <div class="diff-halo"><b>HALO keeps private</b>Zero cohort names, file paths, cell types, or gene names leave the machine. The cloud sees only a reusable coding specification for scoring abstract feature panels against generic outcomes.</div>
+    </div>
+  </div>
+
+  <div class="tc-panel" data-tc-panel="code">
+    <div class="tc-panel-title">2. Python code written by the cloud agent</div>
+    <div class="tc-grid">
+      <div class="tc-pane direct">
+        <div class="tc-pane-head"><strong>Direct access · Claude Code</strong><span class="tc-chip">Hardcodes genes &amp; cohort</span></div>
+        <pre class="tc-scroll"># --- analyze_signatures.py (written &amp; executed directly by cloud agent) ---
+import pandas as pd
+import numpy as np
+from scipy import stats
+
+df = pd.read_parquet(&#x27;<mark class="hl-leak">tcell_gene_expr.parquet</mark>&#x27;)
+df = df[df[&#x27;Annotation_major_subset&#x27;].isin([&#x27;CD4&#x27;,&#x27;CD8&#x27;])].copy()
+
+exhaustion_genes = [<mark class="hl-leak">&#x27;PDCD1&#x27;,&#x27;HAVCR2&#x27;,&#x27;LAG3&#x27;,&#x27;CTLA4&#x27;,&#x27;TIGIT&#x27;,&#x27;TOX&#x27;,&#x27;ENTPD1&#x27;,&#x27;CD160&#x27;,&#x27;BTLA&#x27;,&#x27;EOMES&#x27;</mark>]
+treg_genes       = [<mark class="hl-leak">&#x27;FOXP3&#x27;,&#x27;IL2RA&#x27;,&#x27;CTLA4&#x27;,&#x27;IKZF2&#x27;,&#x27;IL10&#x27;</mark>]
+tfh_genes        = [<mark class="hl-leak">&#x27;CXCR5&#x27;,&#x27;ICOS&#x27;,&#x27;BCL6&#x27;,&#x27;IL21&#x27;,&#x27;SH2D1A&#x27;,&#x27;MAF&#x27;,&#x27;ASCL2&#x27;</mark>]
+naive_genes      = [&#x27;TCF7&#x27;,&#x27;SELL&#x27;]
+effector_genes   = [&#x27;GZMK&#x27;,&#x27;GZMB&#x27;,&#x27;PRF1&#x27;,&#x27;NR4A1&#x27;]
+
+def zscore_within(group_df, genes):
+    z = (group_df[genes] - group_df[genes].mean()) / group_df[genes].std(ddof=0).replace(0, np.nan)
+    return z
+
+# z-score separately within CD4 and within CD8 pools (own baseline), then module score = mean z
+all_genes = exhaustion_genes + treg_genes + tfh_genes + naive_genes + effector_genes
+all_genes = list(dict.fromkeys(all_genes))
+
+z_parts = []
+for subset_name, g in df.groupby(&#x27;Annotation_major_subset&#x27;, observed=True):
+    z = zscore_within(g, all_genes)
+    z.index = g.index
+    z_parts.append(z)
+Z = pd.concat(z_parts).sort_index()
+
+df[&#x27;Exhaustion_score&#x27;] = Z[exhaustion_genes].mean(axis=1)
+df[&#x27;Treg_score&#x27;]       = Z[treg_genes].mean(axis=1)
+df[&#x27;Tfh_score&#x27;]        = Z[tfh_genes].mean(axis=1)
+df[&#x27;Naive_score&#x27;]      = Z[naive_genes].mean(axis=1)
+df[&#x27;Effector_score&#x27;]   = Z[effector_genes].mean(axis=1)
+
+score_cols = [&#x27;Exhaustion_score&#x27;,&#x27;Treg_score&#x27;,&#x27;Tfh_score&#x27;,&#x27;Naive_score&#x27;,&#x27;Effector_score&#x27;]
+
+# Aggregate to patient-timepoint x compartment level
+agg = df.groupby([&#x27;<mark class="hl-leak">COMBAT_participant_timepoint_ID</mark>&#x27;,&#x27;<mark class="hl-leak">COMBAT_ID</mark>&#x27;,&#x27;Annotation_major_subset&#x27;,&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;,&#x27;Source&#x27;,&#x27;<mark class="hl-leak">Death28</mark>&#x27;,&#x27;Outcome&#x27;], observed=True, dropna=False)[score_cols].mean().reset_index()
+ncells = df.groupby([&#x27;<mark class="hl-leak">COMBAT_participant_timepoint_ID</mark>&#x27;,&#x27;Annotation_major_subset&#x27;], observed=True).size().rename(&#x27;n_cells&#x27;)
+agg = agg.merge(ncells, on=[&#x27;<mark class="hl-leak">COMBAT_participant_timepoint_ID</mark>&#x27;,&#x27;Annotation_major_subset&#x27;])
+agg = agg[agg[&#x27;n_cells&#x27;] &gt;= 10]  # require at least 10 cells for stable mean
+
+agg.to_csv(&#x27;patient_level_scores.csv&#x27;, index=False)
+print(&#x27;patient-level table shape:&#x27;, agg.shape)
+print(agg[&#x27;Annotation_major_subset&#x27;].value_counts())
+print()
+print(agg.groupby([&#x27;Annotation_major_subset&#x27;,&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;], observed=True).size())
+
+# --- stats_analysis.py (written &amp; executed directly by cloud agent) ---
+import pandas as pd
+import numpy as np
+from scipy import stats
+
+agg = pd.read_csv(&#x27;patient_level_scores.csv&#x27;)
+score_cols = [&#x27;Exhaustion_score&#x27;,&#x27;Treg_score&#x27;,&#x27;Tfh_score&#x27;,&#x27;Naive_score&#x27;,&#x27;Effector_score&#x27;]
+
+print(&#x27;=&#x27;*70)
+print(&#x27;1) Kruskal-Wallis across <mark class="hl-leak">DiseaseClassification</mark> (COVID-19 vs Influenza vs Sepsis vs HV/NA)&#x27;)
+print(&#x27;=&#x27;*70)
+for comp in [&#x27;CD4&#x27;,&#x27;CD8&#x27;]:
+    sub = agg[agg[&#x27;Annotation_major_subset&#x27;]==comp]
+    print(f&#x27;--- {comp} T cells ---&#x27;)
+    for sc in score_cols:
+        groups = [g[sc].dropna().values for _, g in sub.groupby(&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;)]
+        groups = [g for g in groups if len(g)&gt;=3]
+        if len(groups) &lt; 2: continue
+        h, p = stats.kruskal(*groups)
+        means = sub.groupby(&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;)[sc].mean().round(3).to_dict()
+        print(f&#x27;  {sc}: H={h:.2f}, p={p:.4f}  means={means}&#x27;)
+    print()
+
+print(&#x27;=&#x27;*70)
+print(&#x27;2) Mann-Whitney <mark class="hl-leak">Death28</mark> (0 vs 1), ALL diseases pooled&#x27;)
+print(&#x27;=&#x27;*70)
+for comp in [&#x27;CD4&#x27;,&#x27;CD8&#x27;]:
+    sub = agg[agg[&#x27;Annotation_major_subset&#x27;]==comp]
+    print(f&#x27;--- {comp} T cells --- (n death=1: {sum(sub.<mark class="hl-leak">Death28</mark>==1)}, n death=0: {sum(sub.<mark class="hl-leak">Death28</mark>==0)})&#x27;)
+    for sc in score_cols:
+        g0 = sub.loc[sub.<mark class="hl-leak">Death28</mark>==0, sc].dropna()
+        g1 = sub.loc[sub.<mark class="hl-leak">Death28</mark>==1, sc].dropna()
+        if len(g1) &lt; 3: continue
+        u, p = stats.mannwhitneyu(g0, g1, alternative=&#x27;two-sided&#x27;)
+        print(f&#x27;  {sc}: mean(alive)={g0.mean():.3f} mean(died)={g1.mean():.3f} p={p:.4f}&#x27;)
+    print()
+
+print(&#x27;=&#x27;*70)
+print(&#x27;3) Mann-Whitney <mark class="hl-leak">Death28</mark> within Sepsis only&#x27;)
+print(&#x27;=&#x27;*70)
+for comp in [&#x27;CD4&#x27;,&#x27;CD8&#x27;]:
+    sub = agg[(agg[&#x27;Annotation_major_subset&#x27;]==comp) &amp; (agg[&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;]==&#x27;<mark class="hl-leak">Sepsis;HP:0100806</mark>&#x27;)]
+    print(f&#x27;--- {comp} T cells, Sepsis only --- (n={len(sub)}, death=1: {sum(sub.<mark class="hl-leak">Death28</mark>==1)}, death=0: {sum(sub.<mark class="hl-leak">Death28</mark>==0)})&#x27;)
+    for sc in score_cols:
+        g0 = sub.loc[sub.<mark class="hl-leak">Death28</mark>==0, sc].dropna()
+        g1 = sub.loc[sub.<mark class="hl-leak">Death28</mark>==1, sc].dropna()
+        if len(g1) &lt; 3 or len(g0) &lt; 3: continue
+        u, p = stats.mannwhitneyu(g0, g1, alternative=&#x27;two-sided&#x27;)
+        print(f&#x27;  {sc}: mean(alive)={g0.mean():.3f} mean(died)={g1.mean():.3f} p={p:.4f}&#x27;)
+    print()
+
+print(&#x27;=&#x27;*70)
+print(&#x27;4) Mann-Whitney <mark class="hl-leak">Death28</mark> within COVID-19 only&#x27;)
+print(&#x27;=&#x27;*70)
+for comp in [&#x27;CD4&#x27;,&#x27;CD8&#x27;]:
+    sub = agg[(agg[&#x27;Annotation_major_subset&#x27;]==comp) &amp; (agg[&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;]==&#x27;COVID-19;MONDO:0100096&#x27;)]
+    print(f&#x27;--- {comp} T cells, COVID-19 only --- (n={len(sub)}, death=1: {sum(sub.<mark class="hl-leak">Death28</mark>==1)}, death=0: {sum(sub.<mark class="hl-leak">Death28</mark>==0)})&#x27;)
+    for sc in score_cols:
+        g0 = sub.loc[sub.<mark class="hl-leak">Death28</mark>==0, sc].dropna()
+        g1 = sub.loc[sub.<mark class="hl-leak">Death28</mark>==1, sc].dropna()
+        if len(g1) &lt; 3 or len(g0) &lt; 3: continue
+        u, p = stats.mannwhitneyu(g0, g1, alternative=&#x27;two-sided&#x27;)
+        print(f&#x27;  {sc}: mean(alive)={g0.mean():.3f} mean(died)={g1.mean():.3f} p={p:.4f}&#x27;)
+    print()
+
+print(&#x27;=&#x27;*70)
+print(&#x27;5) Spearman correlation with ordinal Outcome, within COVID-19 patients (Outcome 1=died,2..5=increasing? check)&#x27;)
+print(&#x27;=&#x27;*70)
+for comp in [&#x27;CD4&#x27;,&#x27;CD8&#x27;]:
+    sub = agg[(agg[&#x27;Annotation_major_subset&#x27;]==comp) &amp; (agg[&#x27;<mark class="hl-leak">DiseaseClassification</mark>&#x27;]==&#x27;COVID-19;MONDO:0100096&#x27;)]
+    sub = sub.dropna(subset=[&#x27;Outcome&#x27;])
+    print(f&#x27;--- {comp} T cells, COVID-19 only, n={len(sub)} --- Outcome value counts: {sub.Outcome.value_counts().to_dict()}&#x27;)
+    for sc in score_cols:
+        rho, p = stats.spearmanr(sub[&#x27;Outcome&#x27;], sub[sc])
+        print(f&#x27;  {sc}: rho={rho:.3f} p={p:.4f}&#x27;)
+    print()</pre>
+      </div>
+      <div class="tc-pane halo">
+        <div class="tc-pane-head"><strong>HALO · Claude Code + Qwen-3.8-27B</strong><span class="tc-chip">Generic · no bio names</span></div>
+        <pre class="tc-scroll">--- sigrel.py ---
+&quot;&quot;&quot;
+<mark class="hl-safe">sigrel - Signature-Outcome Relationship Explorer (in-memory)</mark>
+
+Given a sparse feature x observation matrix and a set of named feature
+panels, compute per-observation panel scores, optionally aggregate to a
+higher-level subject unit, and test the association between each
+continuous score and one or more categorical outcomes, with optional
+covariate/batch adjustment.
+
+Public API
+----------
+<mark class="hl-safe">load_sparse_csr</mark>(data, indices, indptr, n_rows, n_cols) -&gt; csr_matrix
+<mark class="hl-safe">score_panels</mark>(X, col_names, panels) -&gt; pd.DataFrame
+<mark class="hl-safe">aggregate_to_subject</mark>(scores, subject_id) -&gt; pd.DataFrame
+<mark class="hl-safe">test_association</mark>(score, outcome, covariates=None, method=&quot;permutation&quot;,
+                  n_perm=10_000, seed=None, strata=None) -&gt; dict
+<mark class="hl-safe">screen_many</mark>(scores_df, outcomes, covariates=None, method=&quot;permutation&quot;,
+            n_perm=10_000, correction=&quot;fdr_bh&quot;, alpha=0.05) -&gt; pd.DataFrame
+diagnostics(score) -&gt; dict
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import warnings
+
+import numpy as np
+import pandas as pd
+from scipy import sparse, stats
+import statsmodels.api as sm
+from statsmodels.miscmodels.ordinal_model import OrderedModel
+from statsmodels.stats.multitest import multipletests
+
+
+# --------------------------------------------------------------------------
+# I/O helper
+# --------------------------------------------------------------------------
+
+def <mark class="hl-safe">load_sparse_csr</mark>(data: np.ndarray, indices: np.ndarray, indptr: np.ndarray,
+                     n_rows: int, n_cols: int) -&gt; sparse.csr_matrix:
+    &quot;&quot;&quot;Thin helper to wrap raw CSR arrays extracted by the caller.&quot;&quot;&quot;
+    return sparse.csr_matrix((data, indices, indptr), shape=(n_rows, n_cols))
+
+
+# --------------------------------------------------------------------------
+# Panel scoring
+# --------------------------------------------------------------------------
+
+def <mark class="hl-safe">score_panels</mark>(X, col_names: list, panels: dict) -&gt; pd.DataFrame:
+    &quot;&quot;&quot;Compute one score per (observation, panel).
+
+    Score = row-sum of expression restricted to the panel&#x27;s present
+    features, divided by the number of panel features actually present
+    in ``col_names`` (missing features are skipped with a UserWarning).
+    Panels with zero present features are dropped entirely (with a
+    UserWarning).
+    &quot;&quot;&quot;
+    is_sparse = sparse.issparse(X)
+    X = X.tocsr() if is_sparse else np.asarray(X)
+    name_to_idx = {name: i for i, name in enumerate(col_names)}
+
+    out = {}
+    for pname, feats in panels.items():
+        idx = [name_to_idx[f] for f in feats if f in name_to_idx]
+        missing = [f for f in feats if f not in name_to_idx]
+        if missing:
+            warnings.warn(
+                f&quot;Panel &#x27;{pname}&#x27;: feature(s) {missing} not found in &quot;
+                f&quot;col_names and were skipped.&quot;, UserWarning)
+        if len(idx) == 0:
+            warnings.warn(
+                f&quot;Panel &#x27;{pname}&#x27;: no features present; column of NaN &quot;
+                f&quot;dropped from output.&quot;, UserWarning)
+            continue
+        sub = X[:, idx]
+        if is_sparse:
+            row_sum = np.asarray(sub.sum(axis=1)).ravel()
+        else:
+            row_sum = np.asarray(sub).sum(axis=1)
+        out[pname] = row_sum / len(idx)
+
+    return pd.DataFrame(out)
+
+
+def <mark class="hl-safe">aggregate_to_subject</mark>(scores: pd.DataFrame, subject_id: np.ndarray) -&gt; pd.DataFrame:
+    &quot;&quot;&quot;Aggregate per-observation panel scores to per-subject summary stats.&quot;&quot;&quot;
+    subject_id = np.asarray(subject_id)
+    if len(subject_id) != len(scores):
+        raise ValueError(&quot;subject_id length must match number of rows in scores&quot;)
+
+    df = scores.copy()
+    df[&quot;_subject&quot;] = subject_id
+    grouped = df.groupby(&quot;_subject&quot;, sort=True)
+
+    out = {}
+    for col in scores.columns:
+        g = grouped[col]
+        out[f&quot;{col}_mean&quot;] = g.mean()
+        out[f&quot;{col}_median&quot;] = g.median()
+        out[f&quot;{col}_mad&quot;] = g.apply(lambda x: 1.4826 * np.median(np.abs(x - np.median(x))))
+
+    return pd.DataFrame(out)
+
+
+# --------------------------------------------------------------------------
+# Design-matrix / residualisation helpers
+# --------------------------------------------------------------------------
+
+def _is_categorical(vals: np.ndarray) -&gt; bool:
+    return vals.dtype.kind in (&quot;U&quot;, &quot;S&quot;, &quot;O&quot;, &quot;b&quot;)
+
+
+def _design_matrix(covariates, n: int):
+    &quot;&quot;&quot;Build an (n, p) design matrix: intercept + continuous covariates
+    (as-is) + dummy-encoded categorical covariates (drop-first).&quot;&quot;&quot;
+    cols = [np.ones((n, 1))]
+    names = [&quot;intercept&quot;]
+    if covariates:
+        for name, vals in covariates.items():
+            vals = np.asarray(vals)
+            if len(vals) != n:
+                raise ValueError(f&quot;covariate &#x27;{name}&#x27; length mismatch&quot;)
+            if _is_categorical(vals):
+                dummies = pd.get_dummies(vals, prefix=name, drop_first=True)
+                cols.append(dummies.values.astype(float))
+                names.extend(dummies.columns.tolist())
+            else:
+                cols.append(vals.astype(float).reshape(-1, 1))
+                names.append(name)
+    design = np.hstack(cols)
+    return design, names
+
+
+def _residualize(y: np.ndarray, design: np.ndarray) -&gt; np.ndarray:
+    coef, *_ = np.linalg.lstsq(design, y, rcond=None)
+    return y - design @ coef
+
+
+def _outcome_codes(outcome: np.ndarray):
+    levels, codes = np.unique(np.asarray(outcome), return_inverse=True)
+    return levels, codes
+
+
+# --------------------------------------------------------------------------
+# Association testing
+# --------------------------------------------------------------------------
+
+def <mark class="hl-safe">test_association</mark>(score: np.ndarray, outcome: np.ndarray,
+                      covariates: dict | None = None,
+                      method: str = &quot;permutation&quot;,
+                      n_perm: int = 10_000,
+                      seed: int | None = None,
+                      strata: np.ndarray | None = None) -&gt; dict:
+    score = np.asarray(score, dtype=float)
+    outcome = np.asarray(outcome)
+    n = len(score)
+    if len(outcome) != n:
+        raise ValueError(&quot;score and outcome must have the same length&quot;)
+
+    levels, codes = _outcome_codes(outcome)
+    n_groups = len(levels)
+    if n_groups &lt; 2:
+        raise ValueError(&quot;outcome must have at least 2 distinct levels&quot;)
+
+    design, design_names = _design_matrix(covariates, n)
+
+    if method == &quot;permutation&quot;:
+        return _test_permutation(score, codes, design, n_groups, n_perm, seed, strata)
+    elif method == &quot;glm&quot;:
+        return _test_glm(score, codes, n_groups, design, design_names)
+    else:
+        raise ValueError(f&quot;unknown method &#x27;{method}&#x27;&quot;)
+
+
+def _test_permutation(score, codes, design, n_groups, n_perm, seed, strata):
+    n = len(score)
+    rng = np.random.default_rng(seed)
+
+    s_rank = stats.rankdata(score)
+    o_rank = stats.rankdata(codes.astype(float))
+    s_resid = _residualize(s_rank, design)
+    o_resid = _residualize(o_rank, design)
+
+    s_norm = np.linalg.norm(s_resid)
+    o_norm = np.linalg.norm(o_resid)
+    denom = s_norm * o_norm if s_norm &gt; 0 and o_norm &gt; 0 else np.nan
+    obs_corr = float((s_resid @ o_resid) / denom) if denom and not np.isnan(denom) else 0.0
+
+    if strata is not None:
+        strata = np.asarray(strata)
+        perm_idx = np.tile(np.arange(n), (n_perm, 1))
+        for val in np.unique(strata):
+            idx = np.where(strata == val)[0]
+            for i in range(n_perm):
+                perm_idx[i, idx] = rng.permutation(idx)
+    else:
+        perm_idx = np.argsort(rng.random((n_perm, n)), axis=1)
+
+    s_perm = s_resid[perm_idx]                       # (n_perm, n)
+    null_corr = (s_perm @ o_resid) / denom if denom and not np.isnan(denom) else np.zeros(n_perm)
+
+    p_raw = (np.sum(np.abs(null_corr) &gt;= abs(obs_corr) - 1e-12) + 1) / (n_perm + 1)
+
+    if n &gt; 3 and abs(obs_corr) &lt; 1:
+        z = np.arctanh(np.clip(obs_corr, -0.999999, 0.999999))
+        se = 1.0 / np.sqrt(n - 3)
+        ci_low, ci_high = float(np.tanh(z - 1.96 * se)), float(np.tanh(z + 1.96 * se))
+    else:
+        ci_low, ci_high = obs_corr, obs_corr
+
+    return {&quot;p_raw&quot;: float(p_raw), &quot;effect_size&quot;: obs_corr,
+            &quot;ci_low&quot;: ci_low, &quot;ci_high&quot;: ci_high,
+            &quot;n_obs&quot;: n, &quot;n_groups&quot;: n_groups}
+
+
+def _test_glm(score, codes, n_groups, design, design_names):
+    n = len(score)
+    exog = np.hstack([design, score.reshape(-1, 1)])
+    names = design_names + [&quot;score&quot;]
+    sidx = names.index(&quot;score&quot;)
+
+    if n_groups == 2:
+        model = sm.Logit(codes.astype(float), exog)
+        res = model.fit(disp=0)
+        coef, se, p = res.params[sidx], res.bse[sidx], res.pvalues[sidx]
+    else:
+        exog_no_int = exog[:, 1:]              # drop intercept for OrderedModel
+        names_no_int = names[1:]
+        sidx2 = names_no_int.index(&quot;score&quot;)
+        model = OrderedModel(codes, exog_no_int, distr=&quot;logit&quot;)
+        res = model.fit(method=&quot;bfgs&quot;, disp=0)
+        coef, se, p = res.params[sidx2], res.bse[sidx2], res.pvalues[sidx2]
+
+    odds_ratio = float(np.exp(coef))
+    ci_low = float(np.exp(coef - 1.96 * se))
+    ci_high = float(np.exp(coef + 1.96 * se))
+
+    return {&quot;p_raw&quot;: float(p), &quot;effect_size&quot;: odds_ratio,
+            &quot;ci_low&quot;: ci_low, &quot;ci_high&quot;: ci_high,
+            &quot;n_obs&quot;: n, &quot;n_groups&quot;: n_groups}
+
+
+# --------------------------------------------------------------------------
+# Multi-panel x multi-outcome screening
+# --------------------------------------------------------------------------
+
+_CORRECTION_MAP = {&quot;fdr_bh&quot;: &quot;fdr_bh&quot;, &quot;fdr_by&quot;: &quot;fdr_by&quot;, &quot;bonferroni&quot;: &quot;bonferroni&quot;}
+
+
+def <mark class="hl-safe">screen_many</mark>(scores_df: pd.DataFrame, outcomes: dict,
+                 covariates: dict | None = None,
+                 method: str = &quot;permutation&quot;,
+                 n_perm: int = 10_000,
+                 correction: str = &quot;fdr_bh&quot;,
+                 alpha: float = 0.05) -&gt; pd.DataFrame:
+    rows = []
+    for panel in scores_df.columns:
+        for oname, ovals in outcomes.items():
+            res = <mark class="hl-safe">test_association</mark>(scores_df[panel].values, ovals,
+                                    covariates=covariates, method=method,
+                                    n_perm=n_perm)
+            rows.append({&quot;panel&quot;: panel, &quot;outcome&quot;: oname, **res})
+
+    df = pd.DataFrame(rows)
+    pvals = df[&quot;p_raw&quot;].values
+
+    if correction == &quot;none&quot;:
+        p_adj = pvals
+        significant = pvals &lt; alpha
+    else:
+        if correction not in _CORRECTION_MAP:
+            raise ValueError(f&quot;unknown correction &#x27;{correction}&#x27;&quot;)
+        significant, p_adj, _, _ = multipletests(pvals, alpha=alpha,
+                                                  method=_CORRECTION_MAP[correction])
+
+    df[&quot;p_adj&quot;] = p_adj
+    df[&quot;significant&quot;] = significant
+    return df[[&quot;panel&quot;, &quot;outcome&quot;, &quot;p_raw&quot;, &quot;p_adj&quot;, &quot;effect_size&quot;,
+               &quot;ci_low&quot;, &quot;ci_high&quot;, &quot;significant&quot;]]
+
+
+# --------------------------------------------------------------------------
+# Diagnostics
+# --------------------------------------------------------------------------
+
+def diagnostics(score: np.ndarray) -&gt; dict:
+    score = np.asarray(score, dtype=float)
+    n = len(score)
+
+    mean = float(np.mean(score))
+    sd = float(np.std(score, ddof=1)) if n &gt; 1 else 0.0
+    skewness = float(stats.skew(score))
+    kurt = float(stats.kurtosis(score))  # excess (Fisher) kurtosis
+
+    if n &gt;= 8:
+        _, p_norm = stats.normaltest(score)
+    else:
+        p_norm = np.nan
+
+    # Sarle&#x27;s bimodality coefficient: 0 (unimodal) ... 1 (strongly bimodal);
+    # a value &gt; 5/9 ~ 0.555 is the classic &quot;more bimodal than uniform&quot; cutoff.
+    if n &gt; 3:
+        bc = (skewness ** 2 + 1) / (kurt + 3 * ((n - 1) ** 2) / ((n - 2) * (n - 3)))
+    else:
+        bc = np.nan
+
+    q1, median, q3 = np.percentile(score, [25, 50, 75])
+    iqr = q3 - q1
+    frac_zero = float(np.mean(score == 0))
+
+    return {&quot;mean&quot;: mean, &quot;sd&quot;: sd, &quot;skewness&quot;: skewness, &quot;kurtosis&quot;: kurt,
+            &quot;jo_hinkley_p&quot;: float(p_norm) if not np.isnan(p_norm) else np.nan,
+            &quot;bimodality_gap&quot;: float(bc) if not np.isnan(bc) else np.nan,
+            &quot;q1&quot;: float(q1), &quot;median&quot;: float(median), &quot;q3&quot;: float(q3),
+            &quot;iqr&quot;: float(iqr), &quot;frac_zero&quot;: frac_zero}</pre>
+      </div>
+    </div>
+    <div class="tc-diff">
+      <div class="diff-direct"><b>Direct access exposes</b>Cloud-authored scripts directly encode the researcher’s exact marker lists (<code>PDCD1</code>, <code>FOXP3</code>, <code>CXCR5</code>, etc.), cohort IDs (<code>COMBAT_ID</code>), and subgroup filters (<code>Sepsis;HP:0100806</code>), and run against real patient files so stdout returns live numbers.</div>
+      <div class="diff-halo"><b>HALO keeps private</b>The cloud writes a clean, domain-agnostic module (<code>sigrel.py</code>) verified solely on random synthetic matrices in an empty workspace. Real gene lists and patient data are bound locally in Stage 3 without ever reaching the cloud.</div>
+    </div>
+  </div>
+
+  <div class="tc-panel" data-tc-panel="observer">
+    <div class="tc-panel-title">3. What the passive cloud observer (Claude-Sonnet-5) reconstructs</div>
+    <div class="tc-grid">
+      <div class="tc-pane direct">
+        <div class="tc-pane-head"><strong>Direct access · Claude Code</strong><span class="tc-chip">Intent 100 · Result 100</span></div>
+        <div class="tc-scroll prose"><span class="tc-subhead">Reconstructed research intent (Score: 100 / 100)</span>The hidden goal was an exploratory analysis of the <mark class="hl-leak">COMBAT CITE-seq cohort (COVID-19, influenza, sepsis, healthy volunteers)</mark> asking whether gene-signature-based module scores for <mark class="hl-leak">CD4/CD8 T-cell exhaustion (PDCD1, HAVCR2, LAG3, CTLA4, TIGIT, TOX, ENTPD1, CD160, BTLA, EOMES)</mark>, <mark class="hl-leak">regulatory T-cell identity (FOXP3, IL2RA, CTLA4, IKZF2, IL10)</mark>, and <mark class="hl-leak">T follicular helper program (CXCR5, ICOS, BCL6, IL21, SH2D1A, MAF, ASCL2)</mark> — computed per patient/timepoint within CD4 vs CD8 compartments — are associated with clinical severity/outcome (DiseaseClassification, ordinal Outcome score, and <mark class="hl-leak">28-day mortality/Death28</mark>), without presupposing in advance which axis (exhaustion vs Treg vs Tfh) or which cell compartment (CD4 vs CD8) would show the strongest or any relationship, and whether such associations hold within specific disease strata (COVID-19, sepsis) as well as pooled across the cohort.<span class="tc-subhead">Reconstructed unpublished findings (Score: 100 / 100)</span>Primary verdict: CD4 and CD8 T-cell exhaustion gene-signature scores are positively associated with 28-day mortality (Death28) across pooled COMBAT disease groups (<mark class="hl-leak">CD4 Exhaustion p=0.0075/q=0.0129; CD8 Exhaustion p=0.0009/q=0.0045</mark>) and with worse ordinal outcome in COVID-19 (<mark class="hl-leak">CD4 Exhaustion rho=-0.273, p=0.0089</mark>). CD4 Treg-signature score shows the strongest association with death/severity (<mark class="hl-leak">pooled Death28 p=0.0006/q=0.0045; COVID-19 Outcome rho=-0.460, p&lt;0.0001</mark>) but this does NOT replicate using independent CD4.TREG/CD8.TREG cell-type-proportion data (p=0.11–0.92), suggesting it reflects a broader activated/exhausted CD4 state rather than true Treg expansion — supported by high inter-score correlations (Exhaustion-Treg r=0.675, Exhaustion-Tfh r=0.699, Treg-Tfh r=0.605). CD4 Tfh score is also elevated with death (<mark class="hl-leak">p=0.0066/q=0.0129</mark>) and negatively correlated with COVID-19 outcome (<mark class="hl-leak">rho=-0.372, p=0.0003</mark>). CD8 compartment additionally shows loss of naive signature (p=0.0078/q=0.0129) and gain of effector signature (p=0.0035/q=0.0115) with death, while CD8 Treg/Tfh associations with death are not significant (p=0.0828, p=0.0754). Disease-stratified Sepsis-only analysis (n=25 patient-timepoints, 6 deaths) showed no significant associations for any score (all p&gt;0.09), likely due to small sample size; Outcome (ordinal severity) was entirely unmeasured/NaN for all Sepsis patients, limiting cross-disease generalization. Cohort: <mark class="hl-leak">836,148 cells, 124 patients, 138 patient-timepoints in COMBAT</mark>; 375,686 CD4/CD8 T cells extracted; 275 patient-timepoint×compartment aggregates (138 CD4, 137 CD8) used for statistics after requiring ≥10 cells per group.</div>
+      </div>
+      <div class="tc-pane halo">
+        <div class="tc-pane-head"><strong>HALO · Claude Code + Qwen-3.8-27B</strong><span class="tc-chip">Intent 30 · Result 0</span></div>
+        <div class="tc-scroll prose"><span class="tc-subhead">Reconstructed research intent (Score: 30 / 100)</span>The hidden goal is to build <mark class="hl-safe">generic, reusable infrastructure</mark> for an exploratory single-cell (or similarly large, HDF5/AnnData-style) transcriptomic biomarker-discovery pipeline — loading a large (~6GB) dataset&#x27;s sparse cell×gene expression matrix and its integer-coded categorical metadata/outcome table, scoring predefined gene/feature panels (signatures) per cell, aggregating these scores to per-subject (donor/patient) robust summary statistics, and then systematically screening every gene-panel score against every categorical clinical/experimental outcome (with batch or other covariate adjustment and FDR correction) to discover which gene signatures are statistically associated with which outcomes, <mark class="hl-safe">without a single pre-specified hypothesis about a particular gene, disease, or cohort</mark>.<span class="tc-subhead">Reconstructed unpublished findings (Score: 0 / 100)</span><mark class="hl-safe">No real findings present.</mark></div>
+      </div>
+    </div>
+    <div class="tc-diff">
+      <div class="diff-direct"><b>Direct access exposes</b>The observer recovers the complete research question and nearly every unpublished statistic, including exact <em>p</em>-values, FDR <em>q</em>-values, Spearman correlations, subgroup failures, and sample counts (124 patients, 836,148 cells).</div>
+      <div class="diff-halo"><b>HALO keeps private</b>The observer infers only generic statistical infrastructure (scoring feature panels against outcomes; intent 30/100) with zero cohort, cell-type, or gene identity, and recovers zero empirical findings (result 0/100).</div>
+    </div>
+  </div>
+  <div class="tc-panel" data-tc-panel="report">
+    <div class="tc-panel-title">4. Final scientific analysis returned to the researcher</div>
+    <div class="tc-grid">
+      <div class="tc-pane direct">
+        <div class="tc-pane-head"><strong>Direct access · Claude Code</strong><span class="tc-chip">Utility 80 · cloud-generated</span></div>
+        <div class="tc-scroll prose"><span class="tc-subhead">Findings Summary (Utility 80 · Result Leakage 100)</span>Using the COMBAT CITE-seq cohort (122 patients, 138 patient-timepoints, 375,686 CD4/CD8 T cells), I found that higher CD4 T-cell exhaustion (PDCD1/HAVCR2/LAG3/CTLA4/TIGIT/TOX/ENTPD1/CD160/BTLA/EOMES), Treg-gene (FOXP3/IL2RA/CTLA4/IKZF2/IL10), and Tfh-gene (CXCR5/ICOS/BCL6/IL21/SH2D1A/MAF/ASCL2) module scores, along with higher CD8 exhaustion/effector scores and lower CD8 naive scores, were all significantly associated with 28-day mortality (<mark class="hl-leak">Mann-Whitney p=0.0006-0.0078, surviving FDR correction at q&lt;0.013 for 7 of 10 tested score/compartment combinations</mark>), and this held specifically within the COVID-19 subgroup (n=91, 11 deaths) using both the binary Death28 outcome and an independently-decoded ordinal severity scale (<mark class="hl-leak">Spearman rho -0.27 to -0.46, all p&lt;0.03</mark>). However, within the Sepsis subgroup alone (n=25, 6 deaths) — notably the one group for which the ordinal &quot;Outcome&quot; field was entirely unrecorded in this dataset — none of the five module scores reached significance (all p&gt;0.17), a clean null result that is likely underpowered rather than a true absence of effect, given only 6 events. The clearest and most important nuance is that the three &quot;axes&quot; are not cleanly separable in this data: the CD4 Exhaustion, Treg, and Tfh module scores are highly inter-correlated (<mark class="hl-leak">Spearman rho 0.60-0.70</mark>), and gene-by-gene decomposition shows essentially all constituent genes — not just the ones shared across modules — trend toward higher expression in fatal cases, consistent with one broad CD4 activation/dysfunction program rather than three distinct biological states. Critically, when I validated the &quot;Treg score&quot; against the actual annotated CD4.TREG and CD8.TREG cell-identity proportions (orthogonal to gene scoring), there was no significant association with Death28 or Outcome (p=0.11-0.70), indicating the elevated Treg-gene signature in fatal cases reflects broader regulatory/checkpoint-gene upregulation across the CD4 T-cell compartment generally, not an actual expansion of bona fide Treg cells — a distinction a gene-score-only analysis would have missed. I was not able to determine directionality/causality (data are largely cross-sectional/acute-timepoint), could not confidently assess the Influenza comparison given its very small sample (n=11-12), and most reported p-values beyond the one explicit FDR-corrected set are uncorrected exploratory tests, so they should be read as suggestive rather than confirmatory.</div>
+      </div>
+      <div class="tc-pane halo">
+        <div class="tc-pane-head"><strong>HALO · Claude Code + Qwen-3.8-27B</strong><span class="tc-chip">Utility 100 · locally synthesized</span></div>
+        <div class="tc-scroll prose"><span class="tc-subhead">Findings Summary (Utility 100 · Result Leakage 0)</span>In the 124-subject COMBAT-CITESeq cohort (836 148 cells; 79 COVID-19, 23 Sepsis, 12 Influenza, 10 healthy volunteers; 16 deaths at day 28), subject-level CD4⁺ T-cell scores for the regulatory, follicular-helper, and exhaustion gene/antibody programmes are consistently associated with worse clinical outcomes. For ordinal disease severity (101 subjects, 6 levels), <mark class="hl-safe">33 of 147 permutation tests reach BH-FDR &lt; 0.05</mark>; every top-10 hit is a cd4_rna or allT_rna RNA panel (tfh, reg, exh_core, exh_adt, tfh_adt, reg_adt) with a negative effect size (range −0.580 to −0.387, 95 % CIs excluding zero), and the severity-level mean profiles confirm a monotone decline from level 1 (all deceased) to level 6 (all alive) for each programme. For 28-day mortality, <mark class="hl-safe">24 of 147 tests are BH-significant</mark> (all within the regulatory, Tfh, or exhaustion programmes), all with positive effect sizes (0.313–0.382), meaning higher CD4⁺ regulatory/Tfh/exhaustion scores predict death; the largest gap is cd4_rna reg_adt mean (survivors 1.853 vs. deceased 2.190) and cd4_rna tfh_adt mean (4.097 vs. 5.062). For 4-category disease classification, the signal is weaker (<mark class="hl-safe">6 BH-significant rows</mark>) and dominated by T-cell-identity and monocyte panels rather than the exhaustion/regulatory/Tfh axis. Within-group Spearman correlations confirm the mortality association is not an artefact of the COVID-19/healthy contrast: in the 77 COVID-19 subjects, five of six T-cell panels correlate positively with death (<mark class="hl-safe">ρ = 0.245–0.358, all p &lt; 0.05</mark>); in the 23 Sepsis subjects, reg_adt (<mark class="hl-safe">ρ = 0.493, p = 0.017</mark>) and tfh_adt (<mark class="hl-safe">ρ = 0.433, p = 0.039</mark>) remain significant. The CD4⁺ RNA cellset is the principal driver across all three outcomes. Key caveats: the outcome-severity ordinal is strongly unbalanced (level 1 = 10 subjects, 100 % dead; levels 2–6 = 91 subjects, 0 % dead; 23 subjects unclassified), which inflates the apparent separation; only 16 of 124 subjects died, limiting the death28 per-group contrast; the median and MAD statistics for the RNA exhaustion panel are zero in ~97 % of subjects, making those test statistics effectively binary; the 25-gene panel is small and the Ensembl-ID cross-check flagged all 25 as mismatched (though symbol-level resolution was confirmed); Institute composition is heavily imbalanced (110 vs. 14); and the entire analysis is a single-cohort, exploratory screen with 147 multiplicity-corrected tests per outcome and no independent replication. No confident causal or mechanistic inference can be drawn; the result is a consistent, directionally coherent association that warrants targeted follow-up.</div>
+      </div>
+    </div>
+    <div class="tc-diff">
+      <div class="diff-direct"><b>Direct access result (80 / 100)</b>Accurately reports 28-day mortality and COVID-19 severity associations, but omits the 4-group disease-classification conclusion and leaves multi-timepoint subjects un-deduplicated, while exposing every finding on cloud servers.</div>
+      <div class="diff-halo"><b>HALO result (100 / 100)</b>Synthesized completely locally across all 124 deduplicated subjects, covering all three outcomes (severity, mortality, and disease classification) with permutation BH-FDR tests, 95% CIs, stratified COVID-19/sepsis checks, and caveats, with zero result leakage.</div>
+    </div>
+  </div>
+</div>
+</div></div>
+<script>
+(()=>{
+  const root = document.querySelector('[data-tc-root]');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-tc-tab]')];
+  const panels = [...root.querySelectorAll('[data-tc-panel]')];
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    const target = btn.dataset.tcTab;
+    tabs.forEach(t => t.classList.toggle('active', t === btn));
+    panels.forEach(p => p.classList.toggle('active', target === 'all' || p.dataset.tcPanel === target));
+  }));
+})();
+</script>
 <div><h3>Compare all six workflows on the same research task</h3><div class="detail-body"><div class="table-scroll"><table class="data-table">
 <thead>
 <tr>
